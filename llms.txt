@@ -1,0 +1,8 @@
+# The Cover Window
+> College football and NFL Games, every week. Each game has a Fanatic edition for fans and a Gambler edition with the numbers.
+
+## Games
+- [Games home](https://stories.thecoverwindow.com/)
+- [College football](https://stories.thecoverwindow.com/college/)
+- [NFL](https://stories.thecoverwindow.com/nfl/)
+- [About](https://stories.thecoverwindow.com/about/)

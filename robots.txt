@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://stories.thecoverwindow.com/sitemap.xml
+Sitemap: https://stories.thecoverwindow.com/sitemap-news.xml
