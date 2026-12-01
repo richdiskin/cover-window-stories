@@ -1,0 +1,274 @@
+/* The Cover Window home page (www.thecoverwindow.com): "Latest slate" hydrate.
+   Hosted at https://stories.thecoverwindow.com/assets/tcw-home.js and loaded by the Squarespace home Code block,
+   so fixes ship with the stories site and need no Squarespace paste.
+   Week and slate come only from the live feed (games.json, nfl/games.json) and the live stories sitemap
+   (sitemap index + every child sitemap). Nothing here names a week or date.
+   Fail-safe: if anything fails or is slow, each slate shows plain links to the current week page and the hub,
+   never a "Loading" line. */
+(function(){
+  var root = document.getElementById("tcw-home");
+  if (!root) return;
+  var FEED = "https://raw.githubusercontent.com/richdiskin/cover-window-data/main/";
+  var STORIES = "https://stories.thecoverwindow.com";
+  var MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  function $(id){ return document.getElementById("tcw-" + id); }
+
+  // Copy link + in-page jump (the page scrolls inside the full-screen block)
+  var cp = $("copy");
+  if (cp) cp.addEventListener("click", function(){
+    var u = "https://www.thecoverwindow.com/", s = cp.firstChild;
+    function done(){ s.textContent = "Link copied"; setTimeout(function(){ s.textContent = "Copy link"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, done); else done();
+  });
+  // Cover art only if it actually loads. 404 or a broken file: leave the bar text-only.
+  (function(){
+    var box = root.querySelector(".tcw-podbar-art");
+    if (!box) return;
+    var im = new Image();
+    im.alt = "";
+    im.width = 112;
+    im.height = 112;
+    im.onload = function(){ if (!im.naturalWidth) return; box.appendChild(im); box.hidden = false; };
+    im.onerror = function(){ box.hidden = true; while (box.firstChild) box.removeChild(box.firstChild); };
+    im.src = "https://stories.thecoverwindow.com/podcasts/feeds/nfl-gambler.png";
+  })();
+
+  var jp = $("jump");
+  if (jp) jp.addEventListener("click", function(e){ var t = $("stories"); if (t && t.scrollIntoView) { e.preventDefault(); t.scrollIntoView({behavior: "smooth", block: "start"}); } });
+
+  // Same slug rule as the story generator: away-at-home, rankings stripped, & -> and.
+  function clean(t){ return String(t || "").trim().replace(/^No\.\s*\d+\s+/i, ""); }
+  function slugify(s){ return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function fold(s){ s = String(s || ""); return s.normalize ? s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "") : s; }
+  function slugs(name){ var a = slugify(clean(name)), b = slugify(clean(fold(name))); return a === b ? [a] : [a, b]; }
+  function gameSlugs(g){
+    var out = [];
+    slugs(g.away && g.away.team).forEach(function(a){ slugs(g.home && g.home.team).forEach(function(h){ out.push(a + "-at-" + h); }); });
+    return out;
+  }
+  function byKickoff(a, b){ return String(a.kickoff_utc || "").localeCompare(String(b.kickoff_utc || "")); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ext(a){ a.target = "_blank"; a.rel = "noopener"; return a; }
+  function link(href, text, cls){ var a = ext(el("a", cls || "tcw-link")); a.href = href; a.appendChild(el("span", null, text)); return a; }
+
+  // Sitemap of published story pages. null = unknown (fetch failed), so every link shows.
+  var SITEMAP = null;
+  function has(url){ return SITEMAP === null || SITEMAP.has(url); }
+
+  // Fail-safe: replace the status line with links to this week's page (from games.json when it loaded) and the hub.
+  var WEEKPAGE = {nfl: null, cfb: null};
+  var HUB = {nfl: STORIES + "/nfl/", cfb: STORIES + "/college/"};
+  var LABEL = {nfl: "NFL", cfb: "college"};
+  var DONE = {nfl: false, cfb: false};
+  function fail(key){
+    if (DONE[key]) return;
+    DONE[key] = true;
+    var st = $(key + "-status"); if (!st) return;
+    while (st.firstChild) st.removeChild(st.firstChild);
+    var wp = WEEKPAGE[key];
+    if (wp && SITEMAP !== null && !SITEMAP.has(wp)) wp = null;   // never link a week page the stories site does not have
+    st.appendChild(document.createTextNode("This week's " + LABEL[key] + " games and stories: "));
+    if (wp) {
+      st.appendChild(plain(wp, wp.replace(/^https:\/\//, "").replace(/\/$/, "")));
+      st.appendChild(document.createTextNode(". Every " + LABEL[key] + " story: "));
+    }
+    st.appendChild(plain(HUB[key], HUB[key].replace(/^https:\/\//, "").replace(/\/$/, "")));
+    st.appendChild(document.createTextNode("."));
+  }
+  function plain(href, text){ var a = ext(el("a", null, text)); a.href = href; return a; }
+  function ok(key){ DONE[key] = true; var st = $(key + "-status"); if (st) st.remove(); }
+  // Never leave the page waiting: anything not drawn in 10 seconds gets the fallback links.
+  setTimeout(function(){ fail("nfl"); fail("cfb"); }, 10000);
+
+  function resolve(bases, slateIndex){
+    for (var i = 0; i < bases.length; i++) {
+      var fan = bases[i] + "/fanatic/", gam = bases[i] + "/gambler/";
+      var hf = has(fan), hg = has(gam);
+      if (hf || hg) return {fan: hf ? fan : null, gam: hg ? gam : null, main: hf ? fan : gam};
+    }
+    return {fan: null, gam: null, main: slateIndex};
+  }
+
+  function etDate(utc){
+    var t = Date.parse(utc); if (isNaN(t)) return null;
+    try { return new Date(t).toLocaleDateString("en-CA", {timeZone: "America/New_York"}); } catch (e) { return null; }
+  }
+  function shortNames(g, league){
+    var away = clean(g.away.team), home = clean(g.home.team);
+    if (league === "nfl") return [away.split(" ").pop(), home.split(" ").pop()];
+    var m = /^(.+?) (?:vs|at) (.+?):/.exec((g.display && g.display.fanatic_headline) || "");
+    return m ? [m[1], m[2]] : [away, home];
+  }
+  function recaps(g, league){
+    var day = etDate(g.kickoff_utc), out = [];
+    if (SITEMAP === null || !day) return out;
+    var names = shortNames(g, league), ids = (league === "college" && Array.isArray(g.team_ids) && g.team_ids.length === 2) ? g.team_ids : null;
+    ["away", "home"].forEach(function(side, i){
+      var cands = ids ? [slugify(ids[i])] : slugs(g[side].team);
+      for (var k = 0; k < cands.length; k++) {
+        var u = STORIES + "/" + league + "/articles/" + day + "/" + cands[k] + "/";
+        if (SITEMAP.has(u)) { out.push({href: u, text: "Recap: " + names[i]}); break; }
+      }
+    });
+    return out;
+  }
+
+  function weekendReview(key, league){
+    if (SITEMAP === null) return;
+    var re = new RegExp("^" + STORIES.replace(/[.\/]/g, "\\$&") + "/" + league + "/monday-morning-qb/(\\d{4}-\\d{2}-\\d{2})/$"), best = null;
+    SITEMAP.forEach(function(u){
+      var m = re.exec(u); if (!m) return;
+      if (league === "college" && new Date(m[1] + "T12:00:00Z").getUTCDay() !== 6) return;
+      if (!best || m[1] > best) best = m[1];
+    });
+    if (!best) return;
+    var box = document.querySelector("#tcw-" + key + "-slate .tcw-slate-links"); if (!box) return;
+    var a = link(STORIES + "/" + league + "/monday-morning-qb/" + best + "/", "Weekend review, " + MONTHS[parseInt(best.slice(5, 7), 10) - 1].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + parseInt(best.slice(8, 10), 10));
+    box.insertBefore(a, box.firstChild);
+    if (league !== "college") return;
+    var nd = new Date(best + "T12:00:00Z"); nd.setUTCDate(nd.getUTCDate() + 1);
+    var su = STORIES + "/college/monday-morning-qb/" + nd.toISOString().slice(0, 10) + "/";
+    if (!SITEMAP.has(su)) return;
+    a.parentNode.insertBefore(link(su, "Sunday review, " + MONTHS[nd.getUTCMonth()].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + nd.getUTCDate()), a.nextSibling);
+  }
+
+  function parseMatchup(s){
+    s = String(s || "");
+    var parts = s.split(/\s+at\s+/);
+    if (parts.length === 2) return {away: parts[0], prep: "at", home: parts[1]};
+    parts = s.split(/\s+vs\.?\s+/i);
+    if (parts.length === 2) return {away: parts[0], prep: "vs", home: parts[1]};
+    return null;
+  }
+
+  function row(g, r, featured){
+    var li = el("li", featured ? "tcw-row tcw-row-lead" : "tcw-row");
+    var main = el("div", "tcw-row-main");
+    if (featured) {
+      var now = Date.now(), t = Date.parse(g.kickoff_utc);
+      main.appendChild(el("p", "tcw-row-kicker", (!isNaN(t) && t > now) ? "Up next" : "Featured"));
+    }
+    var parsed = parseMatchup(g.matchup);
+    var m = ext(el("a", "tcw-matchup"));
+    m.href = (r.recaps && r.recaps.length) ? r.recaps[0].href : r.main;
+    if (parsed) {
+      m.appendChild(el("span", "tcw-team", parsed.away));
+      m.appendChild(el("span", "tcw-prep", parsed.prep));
+      m.appendChild(el("span", "tcw-team", parsed.home));
+    } else {
+      m.textContent = g.matchup;
+    }
+    main.appendChild(m);
+    if (g.kickoff_et) main.appendChild(el("p", "tcw-meta", g.kickoff_et));
+    li.appendChild(main);
+    var links = el("div", "tcw-row-links");
+    if (r.recaps && r.recaps.length) {
+      var recapBox = el("div", "tcw-recaps");
+      r.recaps.forEach(function(x){ recapBox.appendChild(link(x.href, x.text)); });
+      links.appendChild(recapBox);
+    }
+    var btns = el("div", "tcw-story-btns");
+    if (r.fan) btns.appendChild(link(r.fan, "Fanatic", "tcw-link tcw-story-btn"));
+    if (r.gam) btns.appendChild(link(r.gam, "Gambler", "tcw-link tcw-story-btn"));
+    if (!r.fan && !r.gam && !(r.recaps && r.recaps.length)) btns.appendChild(link(r.main, "Slate stories", "tcw-link tcw-story-btn"));
+    if (btns.childNodes.length) links.appendChild(btns);
+    li.appendChild(links);
+    return li;
+  }
+
+  function games(data){ return (data && Array.isArray(data.games)) ? data.games.filter(function(g){ return g && g.matchup && g.away && g.home; }).sort(byKickoff) : []; }
+
+  function renderNfl(data){
+    var list = games(data);
+    if (!list.length || !data.week) { fail("nfl"); return; }
+    var season = data.season || new Date().getFullYear(), week = parseInt(data.week, 10);
+    var wk = function(n){ return STORIES + "/nfl/" + season + "/week-" + n; };
+    WEEKPAGE.nfl = wk(week) + "/";
+    if (DONE.nfl) return;
+    if (SITEMAP === null) { fail("nfl"); return; }   // sitemap unreadable: links only, no guessed rows
+    var built = false; SITEMAP.forEach(function(u){ if (u.indexOf(wk(week) + "/") === 0 && /\/fanatic\/$/.test(u)) built = true; });
+    if (!built) { WEEKPAGE.nfl = null; fail("nfl"); return; }   // this week not built yet: the hub leads with the newest built week
+    weekendReview("nfl", "nfl");
+    if (data.slate) $("nfl-title").textContent = data.slate;
+    var index = has(wk(week) + "/") ? wk(week) + "/" : STORIES + "/nfl/";
+    var ul = $("nfl-rows");
+    var now = Date.now(), leadAt = -1;
+    for (var i = 0; i < list.length; i++) {
+      var t = Date.parse(list[i].kickoff_utc);
+      if (!isNaN(t) && t > now) { leadAt = i; break; }
+    }
+    if (leadAt < 0 && list.length) leadAt = list.length - 1;
+    var nodes = [];
+    list.forEach(function(g, i){
+      var bases = [];
+      gameSlugs(g).forEach(function(slug){
+        bases.push(wk(week) + "/" + slug);
+        if (week > 1) bases.push(wk(week - 1) + "/" + slug);
+      });
+      var r = resolve(bases, index);
+      r.recaps = recaps(g, "nfl");
+      nodes.push(row(g, r, i === leadAt));
+    });
+    if (leadAt >= 0) ul.appendChild(nodes[leadAt]);
+    nodes.forEach(function(node, i){ if (i !== leadAt) ul.appendChild(node); });
+    ok("nfl");
+  }
+
+  function renderCfb(data){
+    var list = games(data), dts = (data && data.slate_dates) || [];
+    var day = dts.find(function(d){ return new Date(d + "T12:00:00Z").getUTCDay() === 6; }) || dts[dts.length - 1];
+    if (!list.length || !day) { fail("cfb"); return; }
+    var folder = STORIES + "/college/" + day.slice(0, 4) + "/" + MONTHS[parseInt(day.slice(5, 7), 10) - 1] + "-" + day.slice(8, 10);
+    WEEKPAGE.cfb = folder + "/";
+    if (DONE.cfb) return;
+    if (SITEMAP === null || !SITEMAP.has(folder + "/")) { fail("cfb"); return; }
+    weekendReview("cfb", "college");
+    if (data.slate) $("cfb-title").textContent = data.slate;
+    var ul = $("cfb-rows");
+    list.forEach(function(g){
+      var r = resolve(gameSlugs(g).map(function(slug){ return folder + "/" + slug; }), folder + "/");
+      r.recaps = recaps(g, "college");
+      ul.appendChild(row(g, r));
+    });
+    ok("cfb");
+    if (list.length > 8) {
+      var rows = ul.children;
+      for (var j = 8; j < rows.length; j++) rows[j].hidden = true;
+      var b = el("button", "tcw-btn tcw-show-all", "Show all " + list.length + " college games");
+      b.type = "button";
+      b.addEventListener("click", function(){ for (var k = 0; k < rows.length; k++) rows[k].hidden = false; b.remove(); });
+      ul.parentNode.appendChild(b);
+    }
+  }
+
+  function getJson(path){
+    return fetch(FEED + path, {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  // The stories sitemap is a sitemap index: read it, then every child sitemap it lists (same origin only),
+  // and use the union of their page URLs. A plain urlset still works. Any failure: SITEMAP stays null.
+  function getText(u){ return fetch(u, {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  function locs(t){ var out = [], re = /<loc>\s*([^<\s]+)\s*<\/loc>/g, m; while ((m = re.exec(t))) out.push(m[1].replace(/&amp;/g, "&")); return out; }
+  var sitemap = getText(STORIES + "/sitemap.xml")
+    .then(function(t){
+      if (!/<sitemapindex[\s>]/.test(t)) return [t];
+      var kids = locs(t).filter(function(u){ return u.indexOf(STORIES + "/") === 0 && /\.xml$/.test(u); });
+      if (!kids.length) throw new Error("empty sitemap index");
+      return Promise.all(kids.map(getText));
+    })
+    .then(function(texts){
+      var set = new Set();
+      texts.forEach(function(t){ locs(t).forEach(function(u){ set.add(u); }); });
+      if (set.size) SITEMAP = set;
+    })
+    .catch(function(){ SITEMAP = null; });
+
+  function load(key, path, render){
+    Promise.all([getJson(path), sitemap]).then(function(res){
+      try { render(res[0]); } catch (e) { fail(key); }
+    }).catch(function(){ fail(key); });
+  }
+  load("nfl", "nfl/games.json", renderNfl);
+  load("cfb", "games.json", renderCfb);
+})();
+
