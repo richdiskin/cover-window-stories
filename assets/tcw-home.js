@@ -178,6 +178,18 @@
 
   function games(data){ return (data && Array.isArray(data.games)) ? data.games.filter(function(g){ return g && g.matchup && g.away && g.home; }).sort(byKickoff) : []; }
 
+  // Finished vs upcoming/live, decided from kickoff_utc and the visitor's clock, so it keeps working every week.
+  // The feeds carry no live status: status_at_build is frozen at build time (every game "STATUS_SCHEDULED").
+  // A game is upcoming before kickoff, live from kickoff until LIVE_MS later, and finished after that.
+  // A published recap for the game (stories sitemap) also marks it finished, so a game that ended early drops off sooner.
+  var LIVE_MS = 5 * 60 * 60 * 1000;
+  function isFinished(g, league, now){
+    var t = Date.parse(g.kickoff_utc);
+    if (isNaN(t) || t > now) return false;
+    if (now - t >= LIVE_MS) return true;
+    return recaps(g, league).length > 0;
+  }
+
   function renderNfl(data){
     var list = games(data);
     if (!list.length || !data.week) { fail("nfl"); return; }
@@ -192,12 +204,16 @@
     if (data.slate) $("nfl-title").textContent = data.slate;
     var index = has(wk(week) + "/") ? wk(week) + "/" : STORIES + "/nfl/";
     var ul = $("nfl-rows");
-    var now = Date.now(), leadAt = -1;
+    var now = Date.now();
+    // "Up next": only games still to come or in progress. Finished games are left out.
+    list = list.filter(function(g){ return !isFinished(g, "nfl", now); });
+    if (!list.length) { fail("nfl"); return; }   // every game this week is finished: plain links to the week page and hub
+    var leadAt = -1;
     for (var i = 0; i < list.length; i++) {
       var t = Date.parse(list[i].kickoff_utc);
       if (!isNaN(t) && t > now) { leadAt = i; break; }
     }
-    if (leadAt < 0 && list.length) leadAt = list.length - 1;
+    if (leadAt < 0) leadAt = 0;   // only live games left: lead with the earliest one
     var nodes = [];
     list.forEach(function(g, i){
       var bases = [];
@@ -225,6 +241,10 @@
     weekendReview("cfb", "college");
     if (data.slate) $("cfb-title").textContent = data.slate;
     var ul = $("cfb-rows");
+    // Today's live/upcoming games first (kickoff order), then finished games, so live/upcoming games are never buried.
+    var cnow = Date.now(), open = [], done = [];
+    list.forEach(function(g){ (isFinished(g, "college", cnow) ? done : open).push(g); });
+    list = open.concat(done);
     list.forEach(function(g){
       var r = resolve(gameSlugs(g).map(function(slug){ return folder + "/" + slug; }), folder + "/");
       r.recaps = recaps(g, "college");
