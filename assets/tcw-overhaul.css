@@ -1,0 +1,251 @@
+/* The Cover Window stories: visual overhaul (staged 2026-12-26). Loaded after each page's inline CSS. */
+
+/* ---------- 1. Unified obsidian + warm gold palette ---------- */
+:root{
+  --bg:#0A0A0A; --card:#121318; --tile:#181A20;
+  --fg:#F5F2EC; --soft:#C9C5BC; --muted:#A39E94;
+  --gold:#D4B67A; --gold2:#E3C892; --ink:#0A0A0A;
+  --green:#6FC59A; --gbtn:#1F6F4A; --gbtn2:#258356;
+  --hair:rgba(255,255,255,.08); --hair2:rgba(255,255,255,.14);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Outfit","IBM Plex Sans",system-ui,sans-serif;
+  --r:8px;
+}
+html{background:var(--bg)}
+body{background:var(--bg)!important;color:var(--fg);font-family:var(--sans)}
+a{color:var(--gold)}
+a:hover{color:var(--gold2)}
+
+/* ---------- 2. Containers: 1200px on desktop ---------- */
+.w{max-width:1200px;padding-left:20px;padding-right:20px}
+.w.ww{max-width:1200px}
+main.w{padding-bottom:8px}
+@media (min-width:760px){.w{padding-left:28px;padding-right:28px}}
+
+/* ---------- 3. Masthead: one compact row ---------- */
+.mast{background:rgba(10,10,10,.96);border-bottom:1px solid var(--hair)}
+.mast .w,.mast .w.ww{max-width:1200px;flex-wrap:nowrap;min-height:56px;gap:16px}
+.wm{font-family:var(--display);font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.nav{font-family:var(--sans);font-weight:600;letter-spacing:.08em;gap:20px}
+.nav a{color:var(--soft)}
+.nav a:hover{color:var(--gold)}
+@media (max-width:719px){
+  .mast .w,.mast .w.ww{min-height:52px;padding-left:16px;padding-right:16px;gap:10px}
+  .wm{font-size:12px;letter-spacing:.1em;padding:0;min-height:0;line-height:52px}
+  .nav{gap:12px;font-size:11px;letter-spacing:.02em}
+  .nav a{padding:0;min-height:0;line-height:52px;min-width:0}
+}
+@media (max-width:379px){
+  .wm{font-size:11px;letter-spacing:.1em}
+  .nav{gap:10px;font-size:10.5px}
+}
+
+/* ---------- 4. All Sections: wrapping pill grid, every section visible ---------- */
+.secbar{position:static!important;background:var(--bg)!important;border-bottom:1px solid var(--hair);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.secbar .w,.secbar .w.ww{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:1200px;padding-top:10px;padding-bottom:10px}
+.secbar .lbl{display:none!important}
+.secbar .strip,.secbar nav.strip{display:flex;flex:1 1 auto;flex-wrap:wrap!important;gap:6px;row-gap:6px;overflow:visible!important;padding:0;min-width:0;-webkit-mask-image:none!important;mask-image:none!important}
+.secbar a{flex:none;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--hair2);background:var(--card);color:var(--soft);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none!important}
+.secbar a:hover,.secbar a:focus-visible{color:var(--gold);border-color:rgba(212,182,122,.5);text-decoration:none!important}
+.secbar a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#0A0A0A}
+@media (max-width:719px){
+  .secbar .w,.secbar .w.ww{flex-direction:row;align-items:center;padding:8px 16px;gap:6px}
+  .secbar a{min-height:32px;padding:0 10px;font-size:11.5px;letter-spacing:.03em}
+}
+
+/* ---------- 5. Type ---------- */
+h1,h2,h3,.acard h3,.pod-row strong{font-family:var(--display)}
+h1{font-weight:700;letter-spacing:-.02em}
+h2{font-weight:700;letter-spacing:-.01em}
+.kick{font-family:var(--sans);font-weight:600;letter-spacing:.14em}
+.crumbs{font-family:var(--sans);font-weight:500;letter-spacing:.01em;color:var(--muted);font-size:13px}
+.crumbs a{color:var(--muted);text-decoration:none;border-bottom:0}
+.crumbs a:hover{color:var(--gold)}
+.meta{color:var(--muted)}
+
+/* ---------- 6. Cards, borders, radius ---------- */
+.card,.game,.acard,.callbox,.stat{background:var(--card);border:1px solid var(--hair);border-radius:var(--r);box-shadow:none}
+.card{padding:16px 18px 14px}
+a.game:hover,a.event:hover,.acard:hover,.card:hover{border-color:rgba(212,182,122,.42);box-shadow:none}
+.card h3{font-weight:600}
+.card p{color:var(--muted)}
+.list li{border-bottom:1px solid var(--hair)}
+
+/* NFL / college hub game cards: clear Fanatic / Gambler badges */
+.grid .card .links{gap:8px;margin-top:10px}
+.grid .card .links a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;margin:0;border-radius:6px;border:1px solid rgba(212,182,122,.45);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.06em;text-decoration:none;color:var(--gold)!important;background:rgba(212,182,122,.06)}
+.grid .card .links a.lf{border-color:rgba(111,197,154,.45);color:var(--green)!important;background:rgba(111,197,154,.06)}
+.grid .card .links a:hover{border-color:var(--gold);background:rgba(212,182,122,.14)}
+.grid .card .links a.lf:hover{border-color:var(--green);background:rgba(111,197,154,.14)}
+
+/* Grids: 3 columns on desktop, 2 on tablet, 1 on phone; single-item grids span full width */
+.grid{gap:14px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
+.grid.tcw-featured{margin-top:14px}
+@media (min-width:700px){.grid.tcw-featured{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.grid.tcw-featured .card{display:flex;flex-direction:column;justify-content:flex-start;padding:20px 22px 18px;border-top:2px solid var(--gold);margin:0}
+.grid.tcw-featured .card h3{font-size:22px;line-height:1.25}
+.grid.tcw-featured .card .links a{min-height:34px;padding:0 14px}
+
+/* Home lists: 2-3 columns on wide screens */
+@media (min-width:900px){
+  main.tcw-home ul.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+}
+@media (min-width:1100px){
+  main.tcw-home ul.list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Phase 1 hub story grids */
+.artgrid{gap:14px}
+@media (min-width:700px){.artgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.artgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.secgrid{gap:12px}
+@media (min-width:700px){.secgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.secgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.acard{padding:12px 14px 14px}
+.acard .abadge{font-family:var(--sans);border-radius:4px;letter-spacing:.08em}
+.acard .amatch{font-family:var(--sans);letter-spacing:.02em}
+.acard .aread{font-family:var(--sans);letter-spacing:.06em}
+.edhead{font-family:var(--sans)}
+
+/* Phone: hub story cards become ~120px horizontal thumbnail rows */
+@media (max-width:699px){
+  .artgrid{gap:8px}
+  .acard{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;align-content:start;padding:10px;min-height:120px}
+  .acard .slot.thumb{grid-column:1;grid-row:1 / span 3;margin:0;align-self:start;border-radius:6px;width:104px;height:100px}
+  .acard .slot.thumb img{width:104px;height:100px;aspect-ratio:auto;object-fit:cover}
+  .acard .slot.thumb figcaption{display:none}
+  .acard .slot.thumb.fallback{min-height:100px;padding:8px}
+  .acard .abadge{grid-column:2;justify-self:start;font-size:10px;padding:1px 6px}
+  .acard .amatch{grid-column:2;margin:3px 0 0;font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acard h3{grid-column:2;margin:1px 0 0;font-size:15.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .acard p,.acard .aread{display:none}
+}
+
+/* ---------- 7. Photos, heroes, credits ---------- */
+.slot{border-radius:var(--r);background:var(--card);border:1px solid var(--hair);box-shadow:none}
+.slot figcaption,.slot.thumb figcaption{font-family:var(--sans);font-size:11px;line-height:1.35;color:rgba(245,242,236,.56);padding:6px 2px 2px;background:transparent}
+.slot figcaption a{color:inherit;text-decoration:none;min-height:0;border-bottom:0}
+.slot figcaption a:hover{color:var(--soft)}
+main.w:not(.story) .slot figcaption{padding:6px 2px 2px}
+.story article p.credit{color:var(--muted)}
+@media (min-width:900px){
+  main.w:not(.story) .slot.hero img{aspect-ratio:auto;height:400px;object-fit:cover;object-position:center 35%}
+}
+
+/* Hub toggles: slim segmented control */
+.jump{gap:6px}
+.jump a{min-height:36px;border-radius:6px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;padding:0 16px}
+@media (min-width:720px){.jump a{min-width:150px}}
+
+/* MLB countdown: 2x2 on phones, compact */
+.stat{background:var(--tile);border-radius:var(--r)}
+.stat b{font-family:var(--display)}
+.stat span{font-family:var(--sans);letter-spacing:.06em}
+@media (max-width:699px){
+  main.w:not(.story) .stats,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  main.w:not(.story) .stat,.stat{padding:10px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  main.w:not(.story) .stat b,.stat b{font-size:18px}
+  main.w:not(.story) .stat span,.stat span{font-size:11px;line-height:1.3;letter-spacing:.04em}
+}
+
+/* ---------- 8. Share rows: slim ---------- */
+.share{gap:6px;margin:6px 0 14px}
+.share .sl{font-family:var(--sans)}
+.share a,.share button{min-height:32px;min-width:32px;padding:0 11px;border-radius:6px;background:transparent;border:1px solid var(--hair2);color:var(--soft);font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.06em}
+.share a:hover,.share button:hover{border-color:var(--sa);color:var(--sa)}
+.share.s-end{margin:22px 0 8px}
+.share.tcw-share-bottom{margin:28px 0 4px;padding-top:14px;border-top:1px solid var(--hair)}
+.endnav a,.endnav button,.morerow a{min-height:34px;border-radius:6px;background:transparent;border:1px solid var(--hair2);font-family:var(--sans);font-size:12.5px;letter-spacing:.04em}
+
+/* ---------- 9. Story pages: wide layout with side rail on desktop ---------- */
+main.story .dek{color:var(--soft)}
+.cta{gap:10px}
+.btn{border-radius:6px}
+@media (max-width:899px){
+  .cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:20px 0}
+  .cta .btn{display:inline-flex;width:auto;min-height:40px;padding:0 16px;font-size:14px;border-radius:6px}
+  .cta .btn.b-main{background:transparent;color:var(--soft)!important;border:0;padding:0 2px;min-height:36px;font-size:14px;text-decoration:underline;text-decoration-color:rgba(245,242,236,.28);text-underline-offset:4px}
+  .cta .btn.b-main:hover{color:var(--gold)!important;background:transparent}
+}
+.tcw-rail{display:none}
+@media (min-width:1024px){
+  main.tcw-railed{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:48px;align-items:start;max-width:1200px}
+  main.tcw-railed>*{grid-column:1;min-width:0}
+  main.tcw-railed>.tcw-rail{display:block;grid-column:2;grid-row:1 / span 80;position:sticky;top:20px;margin-top:44px}
+  main.tcw-railed>article,main.tcw-railed>.dek,main.tcw-railed>.callbox,main.tcw-railed .callbox{max-width:760px}
+  main.tcw-railed>.cta,main.tcw-railed>.share.s-end,main.tcw-railed>nav.endnav,main.tcw-railed>nav.morerow{display:none}
+  main.tcw-story:not(.tcw-railed){max-width:860px}
+  main.tcw-story:not(.tcw-railed)>article{max-width:760px}
+  .tcw-rail .cta{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+  .tcw-rail .cta .btn{min-height:42px;font-size:14px;border-radius:6px;justify-content:flex-start;padding:0 14px}
+  .tcw-rail .cta .btn.b-main{background:transparent;color:var(--soft)!important;border:1px solid var(--hair2);justify-content:flex-start}
+  .tcw-rail .cta .btn.b-main:hover{color:var(--gold)!important;border-color:rgba(212,182,122,.5)}
+  .tcw-rail .share{margin:0;padding-top:12px;border-top:1px solid var(--hair)}
+  .tcw-rail .endnav,.tcw-rail .morerow{margin:0 0 10px}
+}
+@media (min-width:900px) and (max-width:1023px){
+  main.tcw-story{max-width:860px}
+  .cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .cta .btn{width:auto;min-height:40px;padding:0 16px;font-size:14px}
+  .cta .btn.b-main{background:transparent;color:var(--soft)!important;text-decoration:underline;text-underline-offset:4px;padding:0 2px}
+}
+
+/* Phase 1 story phone fold: tighter headline, dek and meta so the photo clears the fold */
+@media (max-width:699px){
+  main.story .crumbs{margin-top:12px}
+  main.story .kick{margin:10px 0 6px}
+  main.story h1{font-size:27px;line-height:1.14;margin:0 0 8px}
+  main.story .dek{font-size:16.5px;line-height:1.45;margin:4px 0 8px}
+  main.story .meta{font-size:13.5px;line-height:1.4;margin:0 0 2px}
+  main.story .slot.hero{margin:10px 0 4px}
+  main.story .slot.hero img{aspect-ratio:16/9}
+}
+
+/* ---------- 10. Footer + network switcher: no seam ---------- */
+.foot{font-family:var(--sans);letter-spacing:.01em;color:var(--muted);border-top:1px solid var(--hair)}
+.foot a{color:var(--soft);text-decoration:none}
+.foot a:hover{color:var(--gold)}
+.foot .creator a{color:var(--soft)}
+.foot .w{max-width:1200px}
+.rg{font-family:var(--sans);border-color:rgba(212,182,122,.32);border-radius:var(--r)}
+.rdn-switcher{background:var(--bg)!important;border-top:1px solid var(--hair)!important}
+.rdn-switcher__inner{max-width:1144px}
+
+/* Rich Diskin Network switcher styles, for pages that did not carry them before the footer was added */
+.rdn-switcher{--rdn-bg:#0A0A0A;--rdn-border:rgba(255,255,255,.08);--rdn-label:#D4B67A;--rdn-ink:#E8E4DC;--rdn-muted:#B7B1A6;--rdn-accent:#D4B67A;background:var(--rdn-bg);border-top:1px solid var(--rdn-border);padding:20px 16px 24px;font-family:Inter,system-ui,-apple-system,sans-serif}
+.rdn-switcher__inner{max-width:1144px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.rdn-switcher__label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rdn-label)}
+.rdn-switcher__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px}
+.rdn-switcher__list a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--rdn-ink);text-decoration:none;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease}
+.rdn-switcher__list a:hover,.rdn-switcher__list a:focus-visible{color:var(--rdn-accent);border-bottom-color:var(--rdn-accent);outline:none}
+.rdn-switcher__list a:focus-visible{outline:2px solid var(--rdn-accent);outline-offset:2px}
+.rdn-switcher__list a[aria-current="page"]{color:var(--rdn-accent);font-weight:700;border-bottom-color:var(--rdn-accent)}
+.rdn-brand-mog{text-transform:none}
+
+/* Compact share row tucked below the lead */
+.share.tcw-share-lead{margin:10px 0 14px;gap:6px}
+.share.tcw-share-lead a,.share.tcw-share-lead button{min-height:30px;min-width:30px;padding:0 10px;font-size:11px}
+
+/* Phone: tighter slate game cards and UFC bouts so hub pages stay scannable */
+@media (max-width:699px){
+  .secgrid{gap:8px}
+  .secgrid .game,.game{padding:10px 12px 10px}
+  .game .team{font-size:15.5px;line-height:1.3}
+  .game .team{min-height:0}
+  .game .info{margin-top:4px;font-size:13px;line-height:1.4}
+  .game .line{margin-top:3px;font-size:12px;line-height:1.4}
+  .event{padding:12px 14px}
+  .bout{padding:6px 0;gap:1px}
+  .bout .wc{font-size:10.5px;line-height:1.35}
+  .bout .fi{font-size:15px;line-height:1.3}
+}
+
+/* 320px phones: tighten the masthead row so it fits without horizontal scroll */
+@media (max-width:339px){
+  .mast .w,.mast .w.ww{padding-left:12px;padding-right:12px;gap:8px}
+  .wm{font-size:10.5px;letter-spacing:.06em}
+  .nav{gap:8px;font-size:10px}
+}
