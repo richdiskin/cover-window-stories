@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>The Gambler Podcast: New Sports</title>
+    <link>https://stories.thecoverwindow.com/podcasts/</link>
+    <description>The Gambler Podcast with Snake Blitzskin. Intro episodes for the new sports on The Cover Window: NBA, College Basketball, NHL with Dark Mark McCarthy, UFC with Cobra Commander, and MLB Baseball, including MLB Prospects with Robert ‘The Bruce’ Ford.</description>
+    <language>en-us</language>
+    <copyright>&#169; 2026 The Cover Window</copyright>
+    <lastBuildDate>Sun, 27 Dec 2026 04:04:55 -0500</lastBuildDate>
+    <generator>Cover Window podcast feed builder</generator>
+    <atom:link href="https://stories.thecoverwindow.com/podcasts/feeds/new-sports-gambler.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>The Cover Window</itunes:author>
+    <itunes:subtitle>New sports intros with Snake Blitzskin, from The Cover Window.</itunes:subtitle>
+    <itunes:summary>The Gambler Podcast with Snake Blitzskin. Intro episodes for the new sports on The Cover Window: NBA, College Basketball, NHL with Dark Mark McCarthy, UFC with Cobra Commander, and MLB Baseball, including MLB Prospects with Robert ‘The Bruce’ Ford.</itunes:summary>
+    <itunes:explicit>true</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:owner>
+      <itunes:name>The Cover Window</itunes:name>
+      <itunes:email>desk@thecoverwindow.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Sports"/>
+    <itunes:image href="https://stories.thecoverwindow.com/podcasts/feeds/new-sports-gambler.png"/>
+    <image>
+      <url>https://stories.thecoverwindow.com/podcasts/feeds/new-sports-gambler.png</url>
+      <title>The Gambler Podcast: New Sports</title>
+      <link>https://stories.thecoverwindow.com/podcasts/</link>
+    </image>
+    <podcast:guid>92f27e12-4e49-5f57-8a44-6c855e1c5e57</podcast:guid>
+    <podcast:medium>audio</podcast:medium>
+    <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+    <podcast:person role="owner">The Cover Window</podcast:person>
+    <item>
+      <title>The Gambler Podcast: NBA Intro</title>
+      <description>The Gambler Podcast: NBA Intro. Snake Blitzskin opens NBA coverage on The Cover Window: two editions for every featured game, The Fanatic and The Gambler, told by our city Fanatics. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: NBA Intro. Snake Blitzskin opens NBA coverage on The Cover Window: two editions for every featured game, The Fanatic and The Gambler, told by our city Fanatics. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-01-nba-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-01-nba-intro</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: NBA Intro. Snake Blitzskin opens NBA coverage on The Cover Window: two editions for every featured game, The Fanatic and The Gambler, told by our city Fanatics. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>2:23</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/01_nba_intro.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/01_nba_intro.mp3" length="3426263" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>The Gambler Podcast: College Basketball Intro</title>
+      <description>The Gambler Podcast: College Basketball Intro. Snake Blitzskin opens College Basketball coverage: tempo, pressure, rebounding, and honest numbers, with no invented lines. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: College Basketball Intro. Snake Blitzskin opens College Basketball coverage: tempo, pressure, rebounding, and honest numbers, with no invented lines. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-02-college-basketball-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-02-college-basketball-intro</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: College Basketball Intro. Snake Blitzskin opens College Basketball coverage: tempo, pressure, rebounding, and honest numbers, with no invented lines. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>2:17</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/02_college_basketball_intro.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/02_college_basketball_intro.mp3" length="3277679" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>The Gambler Podcast: NHL Intro with Dark Mark McCarthy</title>
+      <description>The Gambler Podcast: NHL Intro with Dark Mark McCarthy. Snake Blitzskin welcomes Dark Mark McCarthy, our Canadian in-house hockey expert, to launch the weekly NHL podcast and talk empty-net goals. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: NHL Intro with Dark Mark McCarthy. Snake Blitzskin welcomes Dark Mark McCarthy, our Canadian in-house hockey expert, to launch the weekly NHL podcast and talk empty-net goals. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-03-nhl-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-03-nhl-intro</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: NHL Intro with Dark Mark McCarthy. Snake Blitzskin welcomes Dark Mark McCarthy, our Canadian in-house hockey expert, to launch the weekly NHL podcast and talk empty-net goals. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>3:20</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/03_nhl_intro.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/03_nhl_intro.mp3" length="4801140" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>The Gambler Podcast: UFC Intro with Cobra Commander</title>
+      <description>The Gambler Podcast: UFC Intro with Cobra Commander. Snake Blitzskin is joined by Cobra Commander, our UFC and mixed martial arts specialist, checking in from wherever he wants, to open UFC coverage. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: UFC Intro with Cobra Commander. Snake Blitzskin is joined by Cobra Commander, our UFC and mixed martial arts specialist, checking in from wherever he wants, to open UFC coverage. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-04-ufc-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-04-ufc-intro</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: UFC Intro with Cobra Commander. Snake Blitzskin is joined by Cobra Commander, our UFC and mixed martial arts specialist, checking in from wherever he wants, to open UFC coverage. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>3:21</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/04_ufc_intro.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/04_ufc_intro.mp3" length="4816813" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>The Gambler Podcast: MLB Baseball Intro</title>
+      <description>The Gambler Podcast: MLB Baseball Intro. Snake Blitzskin opens MLB Baseball coverage with the Hot Stove and the countdown to 2027 Spring Training. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: MLB Baseball Intro. Snake Blitzskin opens MLB Baseball coverage with the Hot Stove and the countdown to 2027 Spring Training. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-05-mlb-baseball-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-05-mlb-baseball-intro</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: MLB Baseball Intro. Snake Blitzskin opens MLB Baseball coverage with the Hot Stove and the countdown to 2027 Spring Training. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>2:14</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/05_mlb_baseball_intro.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/05_mlb_baseball_intro.mp3" length="3216865" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>The Gambler Podcast: MLB Prospects with Robert ‘The Bruce’ Ford</title>
+      <description>The Gambler Podcast: MLB Prospects with Robert ‘The Bruce’ Ford. Snake Blitzskin interviews Robert ‘The Bruce’ Ford on minor leaguers poised to make a major impact on big league teams in 2027. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</description>
+      <content:encoded>The Gambler Podcast: MLB Prospects with Robert ‘The Bruce’ Ford. Snake Blitzskin interviews Robert ‘The Bruce’ Ford on minor leaguers poised to make a major impact on big league teams in 2027. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-gambler-06-mlb-robert-the-bruce-ford-prospects</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-gambler-06-mlb-robert-the-bruce-ford-prospects</guid>
+      <pubDate>Sun, 27 Dec 2026 04:04:55 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Gambler Podcast: MLB Prospects with Robert ‘The Bruce’ Ford. Snake Blitzskin interviews Robert ‘The Bruce’ Ford on minor leaguers poised to make a major impact on big league teams in 2027. Hosted by Snake Blitzskin. 21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</itunes:summary>
+      <itunes:duration>3:48</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/06_mlb_robert_the_bruce_ford_prospects.square_1080.png"/>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/06_mlb_robert_the_bruce_ford_prospects.mp3" length="5468830" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>
