@@ -1,0 +1,106 @@
+/* The Cover Window stories: UX upgrades (staged 2026-12-27).
+   View Transitions, reading progress, back-to-top, compact Search link, search page, podcast player width.
+   Loaded after /assets/tcw-overhaul.css. Keeps the existing compact header. */
+
+/* ---------- 1. Smooth same-site page transitions (native View Transitions) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: 160ms; animation-timing-function: ease-out; }
+::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- 2. Razor-thin reading progress bar (top edge, 3px) ---------- */
+.tcw-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.tcw-progress > span { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #D4B67A, #E3C892); opacity: .9; }
+
+/* ---------- 3. Back-to-top pill (bottom-right, only after scrolling down) ---------- */
+.tcw-top { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 55; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid rgba(212,182,122,.45); background: rgba(18,19,24,.94); color: #D4B67A;
+  font: 600 12px/1 "IBM Plex Sans", system-ui, -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.45); opacity: 0; transform: translateY(6px); visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; -webkit-tap-highlight-color: transparent; }
+.tcw-top.is-on { opacity: 1; transform: none; visibility: visible; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+.tcw-top:hover, .tcw-top:focus-visible { color: #E3C892; border-color: #D4B67A; }
+.tcw-top:focus-visible { outline: 2px solid #F5F2EC; outline-offset: 2px; }
+.tcw-top .tcw-top-ic { font-size: 13px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .tcw-top { transition: none; } }
+
+/* ---------- 4. Compact "Search" pill in the existing section strip (crumbs row on /podcasts/) ---------- */
+.secbar a.tcw-search-link { display: inline-flex; align-items: center; gap: 5px; border-color: rgba(212,182,122,.45); color: #D4B67A; }
+.secbar a.tcw-search-link:hover, .secbar a.tcw-search-link:focus-visible { border-color: #D4B67A; color: #E3C892; }
+.secbar a.tcw-search-link[aria-current=page] { background: #D4B67A; border-color: #D4B67A; color: #0A0A0A; }
+.tcw-search-link .tcw-search-ic { width: 12px; height: 12px; flex: none; }
+.tcw-crumbs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+a.tcw-search-crumb { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px; margin: -6px 0;
+  border-radius: 6px; border: 1px solid rgba(212,182,122,.45); background: #121318; color: #D4B67A;
+  font: 600 12px/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+a.tcw-search-crumb:hover, a.tcw-search-crumb:focus-visible { border-color: #D4B67A; color: #E3C892; }
+@media (max-width: 719px) { a.tcw-search-crumb { font-size: 11.5px; } }
+
+/* ---------- 5. Search page ---------- */
+.tcw-search-main { padding-bottom: 24px; }
+.tcw-search-box { position: relative; margin: 6px 0 10px; max-width: 720px; }
+.tcw-search-box input { display: block; width: 100%; min-height: 52px; padding: 0 48px 0 46px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14); background: #121318; color: #F5F2EC;
+  font: 400 17px/1.3 "IBM Plex Sans", system-ui, -apple-system, sans-serif; -webkit-appearance: none; appearance: none; }
+.tcw-search-box input::placeholder { color: #A39E94; }
+.tcw-search-box input:focus { outline: none; border-color: #D4B67A; box-shadow: 0 0 0 3px rgba(212,182,122,.18); }
+.tcw-search-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.tcw-search-box .tcw-search-ic { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #D4B67A; pointer-events: none; }
+.tcw-search-clear { position: absolute; right: 6px; top: 50%; margin-top: -20px; width: 40px; height: 40px; border: 0; border-radius: 8px;
+  background: transparent; color: #A39E94; font-size: 22px; line-height: 1; cursor: pointer; }
+.tcw-search-clear:hover { color: #F5F2EC; }
+.tcw-search-clear[hidden] { display: none; }
+.tcw-search-status { min-height: 22px; margin: 0 0 8px; color: #A39E94; font-size: 14px; }
+.tcw-results { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.tcw-result { border-top: 1px solid rgba(255,255,255,.08); padding: 14px 0 14px; }
+.tcw-result:last-child { border-bottom: 1px solid rgba(255,255,255,.08); }
+.tcw-result-sec { display: inline-block; margin: 0 0 4px; font: 600 11px/1.4 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .12em;
+  text-transform: uppercase; color: #D4B67A; }
+.tcw-result h2 { margin: 0 0 4px; font: 600 19px/1.3 "Outfit", "IBM Plex Sans", system-ui, sans-serif; letter-spacing: -.005em; }
+.tcw-result h2 a { color: #F5F2EC; text-decoration: none; }
+.tcw-result h2 a:hover, .tcw-result h2 a:focus-visible { color: #E3C892; text-decoration: underline; }
+.tcw-result p { margin: 0; color: #C9C5BC; font-size: 15px; line-height: 1.55; }
+.tcw-result mark { background: rgba(212,182,122,.22); color: #F5F2EC; border-radius: 3px; padding: 0 2px; }
+.tcw-search-more { margin: 16px 0 0; }
+.tcw-search-more button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(212,182,122,.45);
+  background: #121318; color: #D4B67A; font: 600 13px/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.tcw-search-more[hidden] { display: none; }
+.tcw-search-hints { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tcw-search-hints span { color: #A39E94; font-size: 13px; margin-right: 2px; }
+.tcw-search-hints button { min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); background: #121318;
+  color: #C9C5BC; font: 600 12px/1 "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; }
+.tcw-search-hints button:hover { color: #D4B67A; border-color: rgba(212,182,122,.5); }
+.tcw-search-hints[hidden] { display: none; }
+.tcw-credit-note { margin: 30px 0 0; color: #A39E94; font-size: 12px; line-height: 1.5; }
+.tcw-credit-note a { color: #A39E94; text-decoration: underline; }
+
+/* ---------- 6. Podcasts: opened player gets a full-width row so native controls are not clipped ---------- */
+.pod-grid > .pod-tile.tcw-pod-open { grid-column: 1 / -1; display: grid; gap: 10px 18px; align-items: start;
+  padding: 12px; border-radius: 10px; background: #121318; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.pod-grid > .pod-tile.tcw-pod-open .pod-player { margin: 0; padding: 0; border-top: 0; min-width: 0; }
+.pod-grid > .pod-tile.tcw-pod-open .pod-player video { display: block; width: 100%; max-width: 520px; min-width: 260px; }
+.pod-grid > .pod-tile.tcw-pod-open .pod-player audio { display: block; width: 100%; min-width: 260px; }
+.pod-grid > .pod-tile.tcw-pod-open .pod-banner { width: 100%; }
+@media (min-width: 720px) {
+  .pod-grid > .pod-tile.tcw-pod-open { grid-template-columns: 200px minmax(0, 1fr); }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-banner { grid-column: 1; grid-row: 1; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-cap { grid-column: 1; grid-row: 2; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-tile-actions { grid-column: 1; grid-row: 3; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-player { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 719px) {
+  .pod-grid > .pod-tile.tcw-pod-open { grid-template-columns: 96px minmax(0, 1fr); }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-banner { grid-column: 1; grid-row: 1; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-cap { grid-column: 2; grid-row: 1; align-self: center; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-tile-actions { grid-column: 1 / -1; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-player { grid-column: 1 / -1; }
+  .pod-grid > .pod-tile.tcw-pod-open .pod-player video { max-width: 100%; min-width: 0; }
+  /* Nov 21 cards have no caption: keep the banner small on the left, Share beside it */
+  .pod-grid > .pod-tile.tcw-pod-open:not(:has(.pod-cap)) .pod-tile-actions { grid-column: 2; grid-row: 1; align-self: center; }
+}

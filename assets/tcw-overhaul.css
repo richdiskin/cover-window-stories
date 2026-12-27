@@ -249,3 +249,13 @@ main.story .dek{color:var(--soft)}
   .wm{font-size:10.5px;letter-spacing:.06em}
   .nav{gap:8px;font-size:10px}
 }
+
+/* ---------- View Transitions (staged 2026-12-27): opt every stories page in, so page-to-page navigation cross-fades ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: 160ms; animation-timing-function: ease-out; }
+::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
