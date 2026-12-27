@@ -1,0 +1,46 @@
+/* The Cover Window podcast player. Self-hosted. Matches the /podcasts/ dark + gold palette. */
+.tcw-pp{margin:2px 0 4px;padding:14px;border:1px solid rgba(198,161,90,.38);border-radius:14px;background:linear-gradient(180deg,#1b1f28,#15181f);color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.tcw-pp-head{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.tcw-pp-art{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:#0a0a0c}
+.tcw-pp-ht{min-width:0}
+.tcw-pp-kicker{margin:0;font:600 11px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tcw-pp-title{margin:2px 0 0;font:700 18px/1.25 Outfit,system-ui,sans-serif;color:var(--fg)}
+.tcw-pp-now{margin:3px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}
+.tcw-pp-now:empty{display:none}
+.tcw-pp-seekrow{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.tcw-pp-time{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.tcw-pp-seek{flex:1 1 auto;min-width:0;height:32px;margin:0;accent-color:var(--gold);cursor:pointer}
+.tcw-pp-controls{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:8px}
+.tcw-pp-btn{min-height:46px;border-radius:12px;border:1px solid var(--hair);background:#232833;color:var(--fg);font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tcw-pp-btn:hover{border-color:var(--gold)}
+.tcw-pp-btn:focus-visible,.tcw-pp-tab:focus-visible,.tcw-pp-chapter:focus-visible,.tcw-pp-tr-cue:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tcw-pp-play{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.tcw-pp-play:hover{background:var(--gold2)}
+.tcw-pp.is-playing .tcw-pp-play{background:var(--gold2)}
+.tcw-pp-skip,.tcw-pp-speed{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+.tcw-pp-tabs{display:flex;gap:8px;margin:10px 0 0}
+.tcw-pp-tab{flex:1 1 0;min-height:40px;border-radius:999px;border:1px solid rgba(198,161,90,.45);background:transparent;color:var(--gold);font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.tcw-pp-tab.is-open{background:rgba(198,161,90,.16);color:var(--gold2)}
+.tcw-pp-chapters{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--hair)}
+.tcw-pp-chapters[hidden],.tcw-pp-transcript[hidden]{display:none}
+.tcw-pp-chapters li{border-bottom:1px solid var(--hair)}
+.tcw-pp-chapter{display:flex;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:10px 6px;border:0;background:transparent;color:var(--fg);text-align:left;font:400 15px/1.35 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.tcw-pp-chapter:hover{color:var(--gold2)}
+.tcw-pp-chapter.is-active{color:var(--gold)}
+.tcw-pp-chapter.is-active .tcw-pp-ch-title{font-weight:600}
+.tcw-pp-ch-time{flex:none;min-width:40px;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--gold)}
+.tcw-pp-transcript{margin:10px 0 0;padding:10px 12px;max-height:320px;overflow:auto;border:1px solid var(--hair);border-radius:10px;background:#121419;-webkit-overflow-scrolling:touch}
+.tcw-pp-tr-speaker{margin:10px 0 4px;font:600 11px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.tcw-pp-tr-speaker:first-child{margin-top:0}
+.tcw-pp-tr-cue{display:block;width:100%;padding:4px 6px;border:0;border-radius:6px;background:transparent;color:var(--soft);text-align:left;font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.tcw-pp-tr-cue:hover{color:var(--fg)}
+.tcw-pp-tr-cue.is-active{background:rgba(198,161,90,.18);color:var(--fg)}
+@media (min-width:720px){
+  .tcw-pp{padding:18px 20px}
+  .tcw-pp-art{width:76px;height:76px}
+  .tcw-pp-title{font-size:21px}
+}
+.tcw-pp-dock{margin:-8px 0 26px}
+.tcw-pp-dock[hidden]{display:none}
+.tcw-pp-dock .pod-player{margin:0;padding:0;border-top:0}
+.tcw-pp-dock .pod-player .cta{margin:10px 0 4px}

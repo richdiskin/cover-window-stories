@@ -47,6 +47,10 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/01_nba_intro.mp3" length="3426263" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/01_nba_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/01_nba_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="56.32" duration="39.71">City Fanatics bring deep local NBA knowledge</podcast:soundbite>
     </item>
     <item>
       <title>The Gambler Podcast: College Basketball Intro</title>
@@ -62,6 +66,10 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/02_college_basketball_intro.mp3" length="3277679" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/02_college_basketball_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/02_college_basketball_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="56.48" duration="45.07">Honest lines, city Fanatics, and what matters</podcast:soundbite>
     </item>
     <item>
       <title>The Gambler Podcast: NHL Intro with Dark Mark McCarthy</title>
@@ -77,6 +85,11 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/03_nhl_intro.mp3" length="4801140" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:person role="co-host" group="cast">Dark Mark McCarthy</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/03_nhl_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/03_nhl_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="85.18" duration="43.97">Dark Mark McCarthy on empty-net goals and the puck line</podcast:soundbite>
     </item>
     <item>
       <title>The Gambler Podcast: UFC Intro with Cobra Commander</title>
@@ -92,6 +105,11 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/04_ufc_intro.mp3" length="4816813" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:person role="co-host" group="cast">Cobra Commander</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/04_ufc_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/04_ufc_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="46.78" duration="43.45">Cobra Commander: styles make fights</podcast:soundbite>
     </item>
     <item>
       <title>The Gambler Podcast: MLB Baseball Intro</title>
@@ -107,6 +125,10 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/05_mlb_baseball_intro.mp3" length="3216865" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/05_mlb_baseball_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/05_mlb_baseball_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="39.76" duration="43.57">Two editions and the city Fanatics on baseball</podcast:soundbite>
     </item>
     <item>
       <title>The Gambler Podcast: MLB Prospects with Robert ‘The Bruce’ Ford</title>
@@ -122,6 +144,11 @@
       <itunes:explicit>true</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <enclosure url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/06_mlb_robert_the_bruce_ford_prospects.mp3" length="5468830" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:person role="guest" group="cast">Robert ‘The Bruce’ Ford</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/06_mlb_robert_the_bruce_ford_prospects.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/gambler/new-sports-intros/06_mlb_robert_the_bruce_ford_prospects.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="66.70" duration="46.37">Cleveland and Colorado prospects with Robert ‘The Bruce’ Ford</podcast:soundbite>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,21 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Welcome Dark Mark McCarthy to the weekly NHL podcast"
+    },
+    {
+      "startTime": 33.75,
+      "title": "Two editions and hockey told from both sides of the border"
+    },
+    {
+      "startTime": 85.23,
+      "title": "Empty-net goals, the puck line, and the total"
+    },
+    {
+      "startTime": 166.11,
+      "title": "Our standard and where to find NHL coverage"
+    }
+  ]
+}
