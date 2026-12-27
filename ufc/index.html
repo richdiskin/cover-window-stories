@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UFC fight cards: upcoming events | The Cover Window</title>
-<meta name="description" content="Upcoming UFC events and fight cards, with dates, start times in ET, venues and fighter records.">
+<title>UFC Fight Cards: Upcoming Events, Times and Venues</title>
+<meta name="description" content="Upcoming UFC events and fight cards with dates, start times in ET, venues, every bout by division and fighter records, plus The Cover Window card previews.">
 <link rel="canonical" href="https://stories.thecoverwindow.com/ufc/">
 <link rel="alternate" type="application/rss+xml" title="The Cover Window" href="/feed.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:site_name" content="The Cover Window">
 <meta property="og:type" content="website">
-<meta property="og:title" content="UFC fight cards: upcoming events | The Cover Window">
-<meta property="og:description" content="Upcoming UFC events and fight cards, with dates, start times in ET, venues and fighter records.">
+<meta property="og:title" content="UFC Fight Cards: Upcoming Events, Times and Venues">
+<meta property="og:description" content="Upcoming UFC events and fight cards with dates, start times in ET, venues, every bout by division and fighter records, plus The Cover Window card previews.">
 <meta property="og:url" content="https://stories.thecoverwindow.com/ufc/">
-<meta property="og:image" content="https://stories.thecoverwindow.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="article:published_time" content="2026-12-26T19:59:27Z">
-<meta property="article:modified_time" content="2026-12-26T19:59:27Z">
+<meta property="og:image" content="https://stories.thecoverwindow.com/photos/phase1/ufc-5.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="article:published_time" content="2026-12-27T01:18:17Z">
+<meta property="article:modified_time" content="2026-12-27T01:18:17Z">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC fight cards: upcoming events | The Cover Window">
-<meta name="twitter:description" content="Upcoming UFC events and fight cards, with dates, start times in ET, venues and fighter records.">
-<meta name="twitter:image" content="https://stories.thecoverwindow.com/og.png">
+<meta name="twitter:title" content="UFC Fight Cards: Upcoming Events, Times and Venues">
+<meta name="twitter:description" content="Upcoming UFC events and fight cards with dates, start times in ET, venues, every bout by division and fighter records, plus The Cover Window card previews.">
+<meta name="twitter:image" content="https://stories.thecoverwindow.com/photos/phase1/ufc-5.jpg">
 <meta name="theme-color" content="#101114">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,7 @@ article p{margin:0 0 1.05em}
 .pod-list{list-style:none;padding:0;margin:18px 0 10px}.pod-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--hair)}
 .pod-row .pod-txt{min-width:0;flex:1 1 180px}.pod-row strong{display:block;font:600 16px/1.3 Outfit,system-ui,sans-serif}.pod-row small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .pod-row .pod-btns{display:flex;gap:8px;flex-wrap:wrap}.pod-row .pod-btn{margin:0;font-size:14px}
-.podcast{margin:8px 0 18px}.podcast .cta{margin:14px 0 6px}.pod-audio{margin:6px 0}.pod-audio audio{margin-top:10px}
+.podcast{margin:8px 0 18px}.podcast .cta{margin:14px 0 6px}.pod-audio{margin:6px 0}.pod-audio audio{margin-top:10px}.secbar{border-bottom:1px solid var(--hair)}.secbar .w{display:flex;align-items:center;gap:8px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}.secbar .lbl{flex:none;font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.secbar .strip{display:flex;flex-wrap:wrap;gap:6px;row-gap:6px;overflow:visible;padding:2px 0;min-width:0}.secbar a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--soft);text-decoration:none;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.secbar a:hover{color:var(--gold2);border-color:rgba(198,161,90,.45)}@media(max-width:719px){.secbar .w{flex-direction:column;align-items:flex-start;gap:6px;padding-top:8px;padding-bottom:8px}.secbar a{min-height:32px;padding:0 10px;font-size:11px;letter-spacing:.06em}}
 .kick .nw{white-space:nowrap}
 
 .secbar{border-bottom:1px solid var(--hair);background:rgba(16,17,20,.92)}
@@ -155,16 +155,131 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 .acard h3{margin:2px 0 6px;font:600 18px/1.3 Outfit,system-ui,sans-serif;color:var(--fg);overflow-wrap:anywhere}
 .acard p{margin:0;color:var(--soft);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .acard .aread{display:inline-block;margin-top:8px;color:var(--gold);font:600 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+
+/* Phase 1.5 polish */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.secbar{position:sticky;top:0;z-index:40;background:rgba(16,17,20,.96);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--hair)}
+.secbar .w,.secbar .w.ww{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;padding-top:6px;padding-bottom:6px;min-width:0}
+.secbar .lbl{flex:none}
+.secbar .strip,.secbar nav.strip{display:flex;flex:1 1 auto;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);scroll-padding-left:18px}
+.secbar .strip::-webkit-scrollbar{display:none}
+.secbar a{min-height:44px;padding:0 14px}
+@media(max-width:719px){.secbar .w,.secbar .w.ww{flex-direction:row;align-items:center;gap:8px;padding-top:6px;padding-bottom:6px}.secbar .lbl{font-size:10px;letter-spacing:.12em;max-width:52px;line-height:1.25;white-space:normal}.secbar a{min-height:44px;padding:0 13px;font-size:12px;letter-spacing:.06em}}
+.kick.k-col{color:var(--soft);letter-spacing:.16em}
+.story.column h1{letter-spacing:-.02em}
+.acard.col .abadge.colbadge{color:var(--soft);border-color:var(--hair)}
+.jump{display:flex;gap:8px;margin:14px 0 4px}
+.jump a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.jump a.j-stories{background:var(--gold);color:var(--ink);border:1px solid var(--gold)}
+.jump a.j-slate{background:var(--card);color:var(--fg);border:1px solid rgba(198,161,90,.55)}
+.jump a:hover{filter:brightness(1.08)}
+@media(min-width:720px){.jump{justify-content:flex-start}.jump a{flex:0 0 auto;min-width:180px}}
+#stories,#slate{scroll-margin-top:68px}
+.anchor{display:block;height:0}
+.stories{margin:18px 0 10px}
+.stories .s-all{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font:500 13px/1.4 "IBM Plex Mono",ui-monospace,monospace;text-decoration:none}
+a.game,a.event{display:block;text-decoration:none;color:inherit;transition:box-shadow .15s}
+a.game:hover,a.event:hover{box-shadow:0 0 0 1px rgba(198,161,90,.6)}
+.game .storylink,.event .storylink,tr.linked .storylink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--gold);font:600 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+a.event .storylink{margin:4px 0 6px}
+tr.linked td a.rowlink{color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+tr.linked td a.rowlink:hover{color:var(--gold2)}
+tr.linked .storylink{margin:0 0 0 10px}
+.slot{position:relative;margin:16px 0 6px;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--hair)}
+.slot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.slot figcaption{padding:4px 12px;color:var(--muted);font:500 12px/1.5 "IBM Plex Mono",ui-monospace,monospace}
+.slot figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.slot figcaption a:hover{color:var(--gold2)}
+.slot.thumb figcaption{padding:2px 8px;font-size:11px}
+.slot.fallback{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:92px;padding:16px 18px;background:linear-gradient(120deg,rgba(198,161,90,.20),rgba(31,111,74,.22) 55%,rgba(23,26,33,1)),var(--card)}
+.slot.fallback.t-nba,.slot.fallback.t-college-basketball{background:linear-gradient(120deg,rgba(226,106,26,.22),rgba(198,161,90,.16) 55%,rgba(23,26,33,1)),var(--card)}
+.slot.fallback.t-nhl{background:linear-gradient(120deg,rgba(90,150,220,.22),rgba(198,161,90,.14) 55%,rgba(23,26,33,1)),var(--card)}
+.slot.fallback.t-ufc{background:linear-gradient(120deg,rgba(200,60,60,.22),rgba(198,161,90,.14) 55%,rgba(23,26,33,1)),var(--card)}
+.slot.fallback.t-mlb{background:linear-gradient(120deg,rgba(31,111,74,.30),rgba(198,161,90,.16) 55%,rgba(23,26,33,1)),var(--card)}
+.slot.fallback .sl-k{font:600 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.slot.fallback .sl-n{font:700 26px/1.1 Outfit,system-ui,sans-serif;color:var(--fg);letter-spacing:-.01em}
+.slot.thumb{margin:0 0 10px;border-radius:10px}
+.slot.thumb.fallback{min-height:64px;padding:10px 12px}
+.slot.thumb.fallback .sl-n{font-size:18px}
+.acard .slot.thumb img{aspect-ratio:16/9}
+main.story{max-width:720px}
+.story article,.story .dek,.story .callbox{max-width:650px}
+.story h1{letter-spacing:-.025em}
+.story .dek{font-size:20px;line-height:1.5}
+.story article p{font-size:17.5px;line-height:1.7}
+.endnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 0;overflow:visible;padding:2px 0}
+.endnav::-webkit-scrollbar{display:none}
+.endnav a,.endnav button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--soft);text-decoration:none;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.endnav a:hover,.endnav button:hover{color:var(--gold2);border-color:rgba(198,161,90,.5)}
+.endnav .back{color:var(--fg);border-color:rgba(198,161,90,.45)}
+.endnav .ok{flex:none;color:var(--green);font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.endnav .ok:empty{display:none}
+.morerow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.morerow a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--soft);text-decoration:none;font-weight:600}
+.morerow a:hover{color:var(--gold2);border-color:rgba(198,161,90,.45)}
+.morerow a.nl{color:var(--gold)}
+.totop{display:flex;justify-content:flex-end;margin:18px 0 0}
+.totop a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--muted);font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.totop a:hover{color:var(--gold2)}
+.crumbs{overflow-wrap:anywhere}
+.foot .creator a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.story article p.credit a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+
+main.w:not(.story)>.kick{display:none}
+main.w:not(.story) .crumbs{margin-top:10px}
+main.w:not(.story) h1{margin:8px 0 6px}
+main.w:not(.story) h1+.meta{margin-bottom:8px}
+main.w:not(.story) .jump{margin:8px 0 2px}
+main.w:not(.story) .slot.hero{margin:10px 0 4px}
+@media(max-width:719px){
+main.w:not(.story) .crumbs{margin-top:6px}
+main.w:not(.story) h1{font-size:28px;margin:4px 0 4px}
+main.w:not(.story) h1+.meta{font-size:14px;line-height:1.35;margin-bottom:6px}
+main.w:not(.story) .jump{margin:6px 0 0}
+main.w:not(.story) .slot.hero{margin:8px 0 2px}
+main.w:not(.story) .slot.hero img{aspect-ratio:2/1}
+main.w:not(.story) .slot figcaption{padding-top:0;padding-bottom:0}
+main.w:not(.story) .stories{margin-top:10px}
+main.w:not(.story) .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 2px}
+main.w:not(.story) .stat{padding:8px 6px}
+main.w:not(.story) .stat b{font-size:15px}
+main.w:not(.story) .stat span{font-size:9px;letter-spacing:.04em;line-height:1.25}
+}
+.rdn-switcher{--rdn-bg:#0A0A0A;--rdn-border:rgba(212,182,122,.24);--rdn-label:#D4B67A;--rdn-ink:#E8E4DC;--rdn-muted:#B7B1A6;--rdn-accent:#D4B67A;background:var(--rdn-bg);border-top:1px solid var(--rdn-border);padding:20px 16px 24px;font-family:Inter,system-ui,-apple-system,sans-serif}
+.rdn-switcher__inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.rdn-switcher__label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rdn-label)}
+.rdn-switcher__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px}
+.rdn-switcher__list a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--rdn-ink);text-decoration:none;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease}
+.rdn-switcher__list a:hover,.rdn-switcher__list a:focus-visible{color:var(--rdn-accent);border-bottom-color:var(--rdn-accent);outline:none}
+.rdn-switcher__list a:focus-visible{outline:2px solid var(--rdn-accent);outline-offset:2px}
+.rdn-switcher__list a[aria-current="page"]{color:var(--rdn-accent);font-weight:700;border-bottom-color:var(--rdn-accent)}
+.rdn-brand-mog{text-transform:none}
 </style>
-<meta name="author" content="Rich Diskin"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "UFC fight cards: upcoming events | The Cover Window", "url": "https://stories.thecoverwindow.com/ufc/", "description": "Upcoming UFC events and fight cards, with dates, start times in ET, venues and fighter records.", "datePublished": "2026-12-26T19:59:27Z", "dateModified": "2026-12-26T19:59:27Z", "publisher": {"@type": "Organization", "@id": "https://stories.thecoverwindow.com/#org", "name": "The Cover Window", "url": "https://stories.thecoverwindow.com/"}, "author": {"@type": "Person", "@id": "https://www.richdiskin.com/#person", "name": "Rich Diskin", "alternateName": ["Rich Diskin", "Richard J Diskin Jr", "Richard Diskin"], "url": "https://www.richdiskin.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://stories.thecoverwindow.com/"}, {"@type": "ListItem", "position": 2, "name": "UFC fight cards: upcoming events | The Cover Window", "item": "https://stories.thecoverwindow.com/ufc/"}]}</script>
-</head><body>
-<header class="mast"><div class="w ww"><a class="wm" href="https://thecoverwindow.com">The Cover Window</a>
+<meta name="author" content="Rich Diskin"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "UFC fight cards: upcoming events | The Cover Window", "url": "https://stories.thecoverwindow.com/ufc/", "description": "Upcoming UFC events and fight cards, with dates, start times in ET, venues and fighter records.", "datePublished": "2026-12-27T01:18:17Z", "dateModified": "2026-12-27T01:18:17Z", "publisher": {"@type": "Organization", "@id": "https://stories.thecoverwindow.com/#org", "name": "The Cover Window", "url": "https://stories.thecoverwindow.com/", "logo": {"@type": "ImageObject", "url": "https://stories.thecoverwindow.com/logo.png", "width": 512, "height": 512}, "founder": {"@id": "https://www.richdiskin.com/#person"}}, "author": {"@type": "Person", "@id": "https://www.richdiskin.com/#person", "name": "Rich Diskin", "alternateName": ["Richard J Diskin Jr", "Richie Diskin", "Richard Diskin"], "url": "https://www.richdiskin.com/", "sameAs": ["https://x.com/DiskinRichie", "https://x.com/TheCoverWindow", "https://www.thecoverwindow.com/"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Games", "item": "https://stories.thecoverwindow.com/"}, {"@type": "ListItem", "position": 2, "name": "UFC", "item": "https://stories.thecoverwindow.com/ufc/"}]}</script>
+</head><body id="top">
+<header class="mast"><div class="w ww"><a class="wm" href="https://www.thecoverwindow.com/">The Cover Window</a>
 <nav class="nav"><a href="/">Games</a><a href="/nfl/">NFL</a><a href="/college/">College</a><a href="/podcasts/">Podcasts</a></nav></div></header>
 <div class="secbar"><div class="w ww"><span class="lbl">All Sections</span><nav class="strip" aria-label="All Sections"><a href="/">Home</a><a href="/nfl/">NFL</a><a href="/college/">College Football</a><a href="/nba/">NBA</a><a href="/college-basketball/">College Basketball</a><a href="/nhl/">NHL</a><a href="/ufc/" aria-current="page">UFC</a><a href="/mlb/">Baseball</a><a href="/podcasts/">Podcasts</a></nav></div></div>
 <main class="w ww"><div class="crumbs"><a href="/">Games</a> / UFC</div>
 <p class="kick">The Cover Window · <span class="nw">UFC</span></p><h1>UFC fight cards</h1>
-<p class="meta">Upcoming UFC events and the fight cards ESPN lists for each one. Start times in ET.</p>
-<div class="event"><h3>UFC Fight Night: Rodriguez vs. Garcia</h3><p class="meta">Sat Jan 16, 2027 · 5:00 PM ET · American Airlines Center, Dallas, TX</p>
+<p class="meta">Upcoming UFC events and fight cards. Start times in ET.</p>
+<nav class="jump" aria-label="On this page"><a class="j-stories" href="#stories">Stories</a><a class="j-slate" href="#slate">Fight Cards</a></nav>
+<figure class="slot hero"><img src="/photos/phase1/ufc-2.jpg" alt="Two fighters trade strikes inside the octagon, shot through the cage, June 14, 2026" width="1600" height="1067" loading="eager" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:UFC_Freedom_250_on_the_South_Lawn_of_the_White_House_in_Washington,_D.C._on_June_14,_2026_-_24.jpg" rel="noopener">Photo: Andrew King, U.S. Department of the Interior / Wikimedia Commons, public domain</a></figcaption></figure>
+<section class="stories" id="stories" aria-labelledby="stories-h"><h2 id="stories-h">Featured Stories</h2>
+<div class="edgroup"><p class="edhead fan">The Fanatic</p><div class="artgrid">
+<a class="acard fan" href="/ufc/ufc-fight-night-rodriguez-vs-garcia-fanatic/"><figure class="slot thumb"><img src="/photos/phase1/ufc-3.jpg" alt="Yoshiyuki Yoshida lands a head kick on Josh Koscheck at UFC Fight Night, December 2008" width="1600" height="1074" loading="lazy" decoding="async"><figcaption>Photo: Spc. Christopher Grammer, U.S. Army / Wikimedia Commons, public domain</figcaption></figure><span class="abadge">Fanatic</span><span class="amatch">UFC Fight Night: Rodriguez vs. Garcia</span><h3>Yair Rodriguez and Steve Garcia Headline Stacked 13-Bout Dallas Fight Night</h3><p>Thirteen scheduled bouts bring dynamic featherweight striking, three welterweight clashes, and three heavyweight showdowns to American Airlines Center on January 16, 2027.</p><span class="aread">Read the story &rarr;</span></a>
+<a class="acard fan" href="/ufc/ufc-fight-night-brady-vs-bonfim-fanatic/"><figure class="slot thumb"><img src="/photos/phase1/ufc-4.jpg" alt="Close-range exchange in the octagon, one fighter throwing a punch, June 14, 2026" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Photo: Andrew King, U.S. Department of the Interior / Wikimedia Commons, public domain</figcaption></figure><span class="abadge">Fanatic</span><span class="amatch">UFC Fight Night: Brady vs. Bonfim</span><h3>Sean Brady and Gabriel Bonfim Headline a 13-Bout Welterweight Fight Night</h3><p>Thirteen scheduled bouts, including four featherweight fights, are set for Saturday, January 23, 2027 at 5:00 PM ET at Meta APEX in Las Vegas.</p><span class="aread">Read the story &rarr;</span></a>
+</div></div>
+<div class="edgroup"><p class="edhead gam">The Gambler</p><div class="artgrid">
+<a class="acard gam" href="/ufc/ufc-fight-night-rodriguez-vs-garcia-gambler/"><figure class="slot thumb"><img src="/photos/phase1/ufc-3.jpg" alt="Yoshiyuki Yoshida lands a head kick on Josh Koscheck at UFC Fight Night, December 2008" width="1600" height="1074" loading="lazy" decoding="async"><figcaption>Photo: Spc. Christopher Grammer, U.S. Army / Wikimedia Commons, public domain</figcaption></figure><span class="abadge">Gambler &middot; 21+</span><span class="amatch">UFC Fight Night: Rodriguez vs. Garcia</span><h3>Early Stylistic Breakdown for UFC Fight Night Dallas Ahead of Fight-Week Odds</h3><p>With three weeks until January 16, 2027 and no public sportsbook odds posted yet, we break down the key matchup angles across all 13 Dallas bouts.</p><span class="aread">Read the story &rarr;</span></a>
+<a class="acard col" href="/ufc/ufc-weekly-fight-week-rundown-january-cards-gambler/"><figure class="slot thumb"><img src="/photos/phase1/ufc-1.jpg" alt="Three fans in matching UFC Freedom 250 shirts film the lit octagon arch on their phones, June 14, 2026" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>Photo: Andrew King, U.S. Department of the Interior / Wikimedia Commons, public domain</figcaption></figure><span class="abadge colbadge">Weekly column &middot; 21+</span><span class="amatch">UFC Weekly Fight Week Rundown</span><h3>UFC Weekly Fight Week Rundown: January Cards From Dallas to Toronto, With No Posted Odds Yet</h3><p>The first UFC Weekly Fight Week Rundown maps the January 16, January 23, and January 30 cards, where the ESPN feed shows no posted moneylines yet.</p><span class="aread">Read the story &rarr;</span></a>
+</div></div>
+</section>
+
+<span id="slate" class="anchor"></span>
+<a class="event" data-event="600062421" href="/ufc/ufc-fight-night-rodriguez-vs-garcia-fanatic/"><h3>UFC Fight Night: Rodriguez vs. Garcia</h3><p class="meta">Sat Jan 16, 2027 · 5:00 PM ET · American Airlines Center, Dallas, TX</p>
+<div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Douglas da Lapa<small> (7-0-0)</small> vs. Jackson McVey<small> (8-2-0)</small></span></div>
 <div class="bout"><span class="wc">Bantamweight · 3 rounds</span><span class="fi">John Garza<small> (6-2-0)</small> vs. Toshiomi Kazama<small> (11-5-0)</small></span></div>
 <div class="bout"><span class="wc">Women&#x27;s Strawweight · 3 rounds</span><span class="fi">Sam Hughes<small> (11-7-0)</small> vs. Karolina Kowalkiewicz<small> (16-10-0)</small></span></div>
 <div class="bout"><span class="wc">Heavyweight · 3 rounds</span><span class="fi">Kennedy Nzechukwu<small> (14-7-1)</small> vs. Elisha Ellison<small> (5-3-0)</small></span></div>
@@ -177,9 +292,7 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Geoff Neal<small> (16-8-0)</small> vs. Chris Curtis<small> (32-13-0)</small></span></div>
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Chidi Njokuani<small> (26-12-0)</small> vs. Ignacio Bahamondes<small> (18-7-0)</small></span></div>
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Daniel Rodriguez<small> (20-6-0)</small> vs. Roberto Soldić<small> (22-4-0)</small></span></div>
-<div class="bout"><span class="wc">Featherweight · 5 rounds</span><span class="fi">Yair Rodriguez<small> (21-5-0)</small> vs. Steve Garcia<small> (19-6-0)</small></span></div>
-</div>
-<div class="event"><h3>UFC Fight Night: Brady vs. Bonfim</h3><p class="meta">Sat Jan 23, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
+<div class="bout"><span class="wc">Featherweight · 5 rounds</span><span class="fi">Yair Rodriguez<small> (21-5-0)</small> vs. Steve Garcia<small> (19-6-0)</small></span></div><span class="storylink">Read the Fanatic story &rarr;</span></a><a class="event" data-event="600062900" href="/ufc/ufc-fight-night-brady-vs-bonfim-fanatic/"><h3>UFC Fight Night: Brady vs. Bonfim</h3><p class="meta">Sat Jan 23, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
 <div class="bout"><span class="wc">Light Heavyweight · 3 rounds</span><span class="fi">Damian Piwowarczyk<small> (12-4-0)</small> vs. Felipe Franco<small> (11-3-0)</small></span></div>
 <div class="bout"><span class="wc">Women&#x27;s Bantamweight · 3 rounds</span><span class="fi">Smilla Sundell<small> (3-0-0)</small> vs. Melissa Mullins<small> (7-3-0)</small></span></div>
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Ty Miller<small> (8-0-0)</small> vs. Christopher Alvidrez<small> (7-1-0)</small></span></div>
@@ -189,11 +302,10 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Trent Miller<small> (10-3-0)</small> vs. Nick Klein<small> (6-4-0)</small></span></div>
 <div class="bout"><span class="wc">Featherweight · 3 rounds</span><span class="fi">Yadier del Valle<small> (11-1-0)</small> vs. Ezra Elliott<small> (8-0-0)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Azamat Bekoev<small> (20-5-0)</small> vs. Eric McConico<small> (11-5-1)</small></span></div>
+<div class="bout"><span class="wc">Heavyweight · 3 rounds</span><span class="fi">Curtis Blaydes<small> (20-6-0)</small> vs. Tyrell Fortune<small> (18-4-0)</small></span></div>
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Neil Magny<small> (32-15-0)</small> vs. Daniil Donchenko<small> (16-2-0)</small></span></div>
 <div class="bout"><span class="wc">Featherweight · 3 rounds</span><span class="fi">Pat Sabatini<small> (22-5-0)</small> vs. Vinicius Oliveira<small> (24-4-0)</small></span></div>
-<div class="bout"><span class="wc">Welterweight · 5 rounds</span><span class="fi">Sean Brady<small> (19-2-0)</small> vs. Gabriel Bonfim<small> (20-1-0)</small></span></div>
-</div>
-<div class="event"><h3>UFC 336: Van vs. Kape</h3><p class="meta">Sat Jan 30, 2027 · 4:00 PM ET · Scotiabank Arena, Toronto, ON</p>
+<div class="bout"><span class="wc">Welterweight · 5 rounds</span><span class="fi">Sean Brady<small> (19-2-0)</small> vs. Gabriel Bonfim<small> (20-1-0)</small></span></div><span class="storylink">Read the Fanatic story &rarr;</span></a><div class="event" data-event="600062191"><h3>UFC 336: Van vs. Kape</h3><p class="meta">Sat Jan 30, 2027 · 4:00 PM ET · Scotiabank Arena, Toronto, ON</p>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Julien LeBlanc<small> (10-4-0)</small> vs. Vlasto Čepo<small> (14-4-0)</small></span></div>
 <div class="bout"><span class="wc">Heavyweight · 3 rounds</span><span class="fi">Tanner Boser<small> (23-11-1)</small> vs. José Montanha<small> (7-1-0)</small></span></div>
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Cam Nelson<small> (8-1-0)</small> vs. Sean Clancy Jr.<small> (9-0-0)</small></span></div>
@@ -204,7 +316,7 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Welterweight · 5 rounds</span><span class="fi">Carlos Prates<small> (24-7-0)</small> vs. Michael Morales<small> (19-0-0)</small></span></div>
 <div class="bout"><span class="wc">Flyweight · 5 rounds</span><span class="fi">Joshua Van<small> (18-2-0)</small> vs. Manel Kape<small> (23-7-0)</small></span></div>
 </div>
-<div class="event"><h3>UFC Fight Night: Salkilld vs. Saint Denis</h3><p class="meta">Sat Feb 6, 2027 · 2:00 PM ET · Afterpay Arena, Sydney, NSW</p>
+<div class="event" data-event="600062420"><h3>UFC Fight Night: Salkilld vs. Saint Denis</h3><p class="meta">Sat Feb 6, 2027 · 2:00 PM ET · Afterpay Arena, Sydney, NSW</p>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Cam Rowston<small> (15-4-0)</small> vs. Ismail Naurdiev<small> (26-8-0)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Ben Johnston<small> (5-2-0)</small> vs. Preston LaGrange<small> (7-1-0)</small></span></div>
 <div class="bout"><span class="wc">Light Heavyweight · 3 rounds</span><span class="fi">Modestas Bukauskas<small> (21-7-0)</small> vs. Jimmy Crute<small> (14-4-2)</small></span></div>
@@ -219,7 +331,7 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Light Heavyweight · 3 rounds</span><span class="fi">Bogdan Guskov<small> (18-4-1)</small> vs. Robert Whittaker<small> (28-9-0)</small></span></div>
 <div class="bout"><span class="wc">Lightweight · 5 rounds</span><span class="fi">Quillan Salkilld<small> (13-1-0)</small> vs. Benoît Saint Denis<small> (17-4-0)</small></span></div>
 </div>
-<div class="event"><h3>UFC Fight Night: Pyfer vs. Nickal</h3><p class="meta">Sat Feb 13, 2027 · 5:00 PM ET · Rocket Arena, Cleveland, OH</p>
+<div class="event" data-event="600062901"><h3>UFC Fight Night: Pyfer vs. Nickal</h3><p class="meta">Sat Feb 13, 2027 · 5:00 PM ET · Rocket Arena, Cleveland, OH</p>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Michal Oleksiejczuk<small> (22-10-0)</small> vs. Vicente Luque<small> (24-13-1)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Cezary Oleksiejczuk<small> (17-3-0)</small> vs. Ryan Loder<small> (8-3-0)</small></span></div>
 <div class="bout"><span class="wc">Featherweight · 3 rounds</span><span class="fi">Sean King III<small> (7-0-0)</small> vs. Ollie Schmid<small> (5-3-0)</small></span></div>
@@ -230,7 +342,7 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Bantamweight · 3 rounds</span><span class="fi">Cody Garbrandt<small> (15-8-0)</small> vs. Carlos Vera<small> (12-4-0)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 5 rounds</span><span class="fi">Joe Pyfer<small> (16-3-0)</small> vs. Bo Nickal<small> (9-1-0)</small></span></div>
 </div>
-<div class="event"><h3>UFC 337: Strickland vs. Imavov 2</h3><p class="meta">Sat Feb 20, 2027 · 5:00 PM ET · Kia Center, Orlando, FL</p>
+<div class="event" data-event="600062902"><h3>UFC 337: Strickland vs. Imavov 2</h3><p class="meta">Sat Feb 20, 2027 · 5:00 PM ET · Kia Center, Orlando, FL</p>
 <div class="bout"><span class="wc">Lightweight · 3 rounds</span><span class="fi">Mike Davis<small> (12-4-0)</small> vs. Richie Miranda<small> (13-2-0)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 3 rounds</span><span class="fi">Luis Hernandez<small> (9-0-0)</small> vs. Mickey Gall<small> (7-8-0)</small></span></div>
 <div class="bout"><span class="wc">Women&#x27;s Strawweight · 3 rounds</span><span class="fi">Jessica Andrade<small> (26-15-0)</small> vs. Tina Black<small> (16-4-0)</small></span></div>
@@ -243,28 +355,24 @@ table.sched td.t{white-space:nowrap;font:500 13px/1.5 "IBM Plex Mono",ui-monospa
 <div class="bout"><span class="wc">Welterweight · 3 rounds</span><span class="fi">Jorge Masvidal<small> (35-17-0)</small> vs. Mike Perry<small> (15-9-0)</small></span></div>
 <div class="bout"><span class="wc">Middleweight · 5 rounds</span><span class="fi">Sean Strickland<small> (31-7-0)</small> vs. Nassourdine Imavov<small> (17-4-0)</small></span></div>
 </div>
-<div class="event"><h3>UFC Fight Night: Vegas</h3><p class="meta">Sat Feb 27, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
+<div class="event" data-event="600063620"><h3>UFC Fight Night: Vegas</h3><p class="meta">Sat Feb 27, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
 <p class="note">Fight card not announced yet.</p>
 </div>
-<div class="event"><h3>UFC Fight Night: Vegas</h3><p class="meta">Sat Mar 6, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
+<div class="event" data-event="600064100"><h3>UFC Fight Night: Vegas</h3><p class="meta">Sat Mar 6, 2027 · 5:00 PM ET · Meta APEX, Las Vegas, NV</p>
 <p class="note">Fight card not announced yet.</p>
 </div>
-<div class="event"><h3>UFC Fight Night: London</h3><p class="meta">Sat Mar 20, 2027 · 1:00 PM ET · The O2, London, England</p>
+<div class="event" data-event="600063764"><h3>UFC Fight Night: London</h3><p class="meta">Sat Mar 20, 2027 · 1:00 PM ET · The O2, London, England</p>
 <p class="note">Fight card not announced yet.</p>
 </div>
-<div class="event"><h3>UFC Fight Night: Japan</h3><p class="meta">Sat Mar 27, 2027 · 8:00 AM ET · IG Arena, Nagoya, Japan</p>
+<div class="event" data-event="600063640"><h3>UFC Fight Night: Japan</h3><p class="meta">Sat Mar 27, 2027 · 8:00 AM ET · IG Arena, Nagoya, Japan</p>
 <p class="note">Fight card not announced yet.</p>
 </div>
-<section class="stories" aria-labelledby="stories-h"><h2 id="stories-h">UFC stories</h2>
-<div class="edgroup"><p class="edhead fan">The Fanatic</p><div class="artgrid">
-<a class="acard fan" href="/ufc/ufc-fight-night-rodriguez-vs-garcia-fanatic/"><span class="abadge">Fanatic</span><span class="amatch">UFC Fight Night: Rodriguez vs. Garcia</span><h3>Yair Rodriguez and Steve Garcia Headline Stacked 13-Bout Dallas Fight Night</h3><p>Thirteen scheduled bouts bring dynamic featherweight striking, three welterweight clashes, and three heavyweight showdowns to American Airlines Center on January 16, 2027.</p><span class="aread">Read the story &rarr;</span></a>
-</div></div>
-<div class="edgroup"><p class="edhead gam">The Gambler</p><div class="artgrid">
-<a class="acard gam" href="/ufc/ufc-fight-night-rodriguez-vs-garcia-gambler/"><span class="abadge">Gambler</span><span class="amatch">UFC Fight Night: Rodriguez vs. Garcia</span><h3>Early Stylistic Breakdown for UFC Fight Night Dallas Ahead of Fight-Week Odds</h3><p>With three weeks until January 16, 2027 and no public sportsbook odds posted yet, we break down the key matchup angles across all 13 Dallas bouts.</p><span class="aread">Read the story &rarr;</span></a>
-</div></div>
-</section>
-<p class="note comp">Updated Sat Dec 26, 2026, 2:59 PM ET. Source: ESPN.</p>
+<p class="note comp">Updated Sat Dec 26, 2026, 8:18 PM ET. Source: ESPN.</p>
 
+<p class="rg">21+ only. Gambling problem? Call 1-800-GAMBLER. Predictions and commentary for entertainment, not advice.</p>
+<p class="totop"><a href="#top">Back to top &uarr;</a></p>
 </main>
-<footer class="foot"><div class="w ww creator">Created by <a href="https://www.richdiskin.com/">Rich Diskin</a></div><div class="w ww">&copy; The Cover Window &middot; <a href="https://thecoverwindow.com">thecoverwindow.com</a> &middot; <a href="/">All games</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a></div></footer>
+<footer class="foot"><div class="w ww creator">Created by <a href="https://www.richdiskin.com/">Rich Diskin</a></div><div class="w ww">&copy; The Cover Window &middot; <a href="https://www.thecoverwindow.com/">thecoverwindow.com</a> &middot; <a href="/">All games</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a></div></footer>
+<nav class="rdn-switcher rdn-switcher--dark" aria-label="Rich Diskin Network"><div class="rdn-switcher__inner"><span class="rdn-switcher__label">Rich Diskin Network</span><ul class="rdn-switcher__list"><li><a href="https://www.thecoverwindow.com/" aria-current="page">The Cover Window</a></li><li><a href="https://www.fnnfakenewsnetwork.com/">FNN Fake News Network</a></li><li><a href="https://stories.fnnfakenewsnetwork.com/mogazine/"><span class="rdn-brand-mog">The MOGazine</span></a></li><li><a href="https://www.richdiskin.com/">RichDiskin.com</a></li><li><a href="https://www.richdiskin.com/faithfamilyfreedom/">Faith Family Freedom</a></li></ul></div></nav>
+<script>(function(){document.querySelectorAll('.endnav').forEach(function(b){var u=b.getAttribute('data-u'),t=b.getAttribute('data-t'),c=b.querySelector('.cp'),s=b.querySelector('.sh'),o=b.querySelector('.ok');function cp(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){o.textContent='Link copied'},function(){o.textContent=u})}else{o.textContent=u}}if(c){c.addEventListener('click',cp)}if(s){if(navigator.share){s.addEventListener('click',function(){navigator.share({title:t,url:u}).catch(function(){})})}else{s.addEventListener('click',cp)}}});var bar=document.querySelector('.secbar .strip');if(bar){var cur=bar.querySelector('[aria-current=page]');if(cur&&bar.scrollWidth>bar.clientWidth){bar.scrollLeft=Math.max(0,cur.offsetLeft-bar.offsetLeft-20)}}})();</script>
 </body></html>
