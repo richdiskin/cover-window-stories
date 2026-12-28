@@ -178,6 +178,59 @@
 
   function games(data){ return (data && Array.isArray(data.games)) ? data.games.filter(function(g){ return g && g.matchup && g.away && g.home; }).sort(byKickoff) : []; }
 
+  // Bowl days published after the college card's week (for example Dec 28 and Dec 29 while games.json still
+  // holds the finished Dec 22-26 week). Source: college/gameday/index.json + college/gameday/<date>.json,
+  // and only days whose slate page is in the stories sitemap. Each game keeps its own day folder.
+  function dayFolder(d){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d || ""))) return null;
+    return STORIES + "/college/" + d.slice(0, 4) + "/" + MONTHS[parseInt(d.slice(5, 7), 10) - 1] + "-" + d.slice(8, 10);
+  }
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function dayLabel(d){
+    var dt = new Date(d + "T12:00:00Z");
+    var mon = MONTHS[parseInt(d.slice(5, 7), 10) - 1];
+    return DOW[dt.getUTCDay()] + " " + mon.charAt(0).toUpperCase() + mon.slice(1) + " " + parseInt(d.slice(8, 10), 10);
+  }
+  function bowlDaysAfter(data){
+    var dts = ((data && data.slate_dates) || []).slice().sort();
+    (games(data)).forEach(function(g){ var d = etDate(g.kickoff_utc); if (d) dts.push(d); });
+    dts.sort();
+    var last = dts[dts.length - 1];
+    if (!last || SITEMAP === null) return Promise.resolve(null);
+    return getJson("college/gameday/index.json").then(function(idx){
+      var dates = ((idx && idx.dates) || []).filter(function(d){
+        var f = dayFolder(d);
+        return typeof d === "string" && d > last && f && SITEMAP.has(f + "/");
+      }).sort();
+      if (!dates.length) return null;
+      return Promise.all(dates.map(function(d){ return getJson("college/gameday/" + d + ".json"); })).then(function(files){
+        var out = [], seen = {};
+        files.forEach(function(file, i){
+          ((file && file.articles) || []).forEach(function(a){
+            if (!a || !a.game_id || seen[a.game_id]) return;
+            var m = String(a.matchup || "").split(" \u00b7 ")[0].trim();
+            var p = parseMatchup(m);
+            if (!p || !a.kickoff_utc) return;
+            seen[a.game_id] = true;
+            out.push({game_id: a.game_id, team_ids: a.team_ids, matchup: m, kickoff_et: a.kickoff_et, kickoff_utc: a.kickoff_utc,
+              away: {team: p.away}, home: {team: p.home}, day: dates[i]});
+          });
+        });
+        out.sort(byKickoff);
+        // Drop earlier bowl days whose games are all finished; the newest bowl day always stays,
+        // so the slate never falls back to the older finished week.
+        var bnow = Date.now(), newestDay = dates[dates.length - 1];
+        var keep = dates.filter(function(d){
+          if (d === newestDay) return true;
+          var dg = out.filter(function(g){ return g.day === d; });
+          return dg.some(function(g){ return !isFinished(g, "college", bnow); });
+        });
+        out = out.filter(function(g){ return keep.indexOf(g.day) >= 0; });
+        return out.length ? {dates: keep, games: out} : null;
+      });
+    }).catch(function(){ return null; });
+  }
+
   // Finished vs upcoming/live, decided from kickoff_utc and the visitor's clock, so it keeps working every week.
   // The feeds carry no live status: status_at_build is frozen at build time (every game "STATUS_SCHEDULED").
   // A game is upcoming before kickoff, live from kickoff until LIVE_MS later, and finished after that.
@@ -230,8 +283,9 @@
     ok("nfl");
   }
 
-  function renderCfb(data){
+  function renderCfb(data, bowls){
     var list = games(data), dts = (data && data.slate_dates) || [];
+    if (bowls && bowls.games.length) return renderCfbBowls(bowls);
     var day = dts.find(function(d){ return new Date(d + "T12:00:00Z").getUTCDay() === 6; }) || dts[dts.length - 1];
     if (!list.length || !day) { fail("cfb"); return; }
     var folder = STORIES + "/college/" + day.slice(0, 4) + "/" + MONTHS[parseInt(day.slice(5, 7), 10) - 1] + "-" + day.slice(8, 10);
@@ -246,6 +300,37 @@
     list.forEach(function(g){ (isFinished(g, "college", cnow) ? done : open).push(g); });
     list = open.concat(done);
     list.forEach(function(g){
+      var r = resolve(gameSlugs(g).map(function(slug){ return folder + "/" + slug; }), folder + "/");
+      r.recaps = recaps(g, "college");
+      ul.appendChild(row(g, r));
+    });
+    ok("cfb");
+    if (list.length > 8) {
+      var rows = ul.children;
+      for (var j = 8; j < rows.length; j++) rows[j].hidden = true;
+      var b = el("button", "tcw-btn tcw-show-all", "Show all " + list.length + " college games");
+      b.type = "button";
+      b.addEventListener("click", function(){ for (var k = 0; k < rows.length; k++) rows[k].hidden = false; b.remove(); });
+      ul.parentNode.appendChild(b);
+    }
+  }
+
+
+  function renderCfbBowls(bowls){
+    var newest = bowls.dates[bowls.dates.length - 1];
+    WEEKPAGE.cfb = dayFolder(newest) + "/";
+    if (DONE.cfb) return;
+    weekendReview("cfb", "college");
+    var ds = bowls.dates, title;
+    if (ds.length === 1) title = "College football, " + dayLabel(ds[0]) + ", " + ds[0].slice(0, 4);
+    else title = "College football, " + dayLabel(ds[0]) + " – " + dayLabel(ds[ds.length - 1]) + ", " + ds[ds.length - 1].slice(0, 4);
+    $("cfb-title").textContent = title;
+    var ul = $("cfb-rows");
+    var cnow = Date.now(), open = [], done = [];
+    bowls.games.forEach(function(g){ (isFinished(g, "college", cnow) ? done : open).push(g); });
+    var list = open.concat(done);
+    list.forEach(function(g){
+      var folder = dayFolder(g.day);
       var r = resolve(gameSlugs(g).map(function(slug){ return folder + "/" + slug; }), folder + "/");
       r.recaps = recaps(g, "college");
       ul.appendChild(row(g, r));
@@ -289,6 +374,10 @@
     }).catch(function(){ fail(key); });
   }
   load("nfl", "nfl/games.json", renderNfl);
-  load("cfb", "games.json", renderCfb);
+  Promise.all([getJson("games.json"), sitemap]).then(function(res){
+    return bowlDaysAfter(res[0]).then(function(bowls){
+      try { renderCfb(res[0], bowls); } catch (e) { fail("cfb"); }
+    });
+  }).catch(function(){ fail("cfb"); });
 })();
 
