@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Welcome to the Fanatic side: five new sports"
+    },
+    {
+      "startTime": 28.99,
+      "title": "City Fanatics bring deep local knowledge to every new sport"
+    },
+    {
+      "startTime": 46.33,
+      "title": "NBA: switch-hunting, rotations, and rim protection"
+    },
+    {
+      "startTime": 71.19,
+      "title": "College Basketball: road gyms, tempo, and ball-screen coverages"
+    },
+    {
+      "startTime": 93.03,
+      "title": "NHL with Dark Mark McCarthy: zone entries, forechecks, and late-game nerve"
+    },
+    {
+      "startTime": 150.21,
+      "title": "UFC with Cobra Commander: setups, the fence, corners, and judging"
+    },
+    {
+      "startTime": 200.93,
+      "title": "MLB Baseball with Bob: prospects, pitch shapes, and the upper minors"
+    },
+    {
+      "startTime": 246.79,
+      "title": "Where to find the Fanatic side"
+    }
+  ]
+}

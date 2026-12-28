@@ -1,18 +1,29 @@
 /* The Cover Window podcast player (self-hosted, no CDN). Modeled on the feature
    set of the MIT Shikwasa player: chapters, speed, +/-15 s, transcript, one episode at a time.
-   Enhances the 6 new-sport intro cards on /podcasts/. The Nov 21 cards keep their existing player. */
+   Enhances the 6 Gambler new-sport intro cards and the Fanatic new-sports intro card on /podcasts/.
+   The Nov 21 cards keep their existing player. */
 (function () {
   'use strict';
   var SPEEDS = [1, 1.25, 1.5, 2];
-  var BASE = '/podcast/gambler/new-sports-intros/';
+  var GAMBLER_GRID = '.pod-grid-new';
+  var ENHANCED_GRID = '.pod-grid-new, .pod-grid-fanatic';
+  var OTHER_GRID = '.pod-grid:not(.pod-grid-new):not(.pod-grid-fanatic)';
   var EPS = {
     '01_nba_intro': 'NBA Intro',
     '02_college_basketball_intro': 'College Basketball Intro',
     '03_nhl_intro': 'NHL Intro with Dark Mark McCarthy',
     '04_ufc_intro': 'UFC Intro with Cobra Commander',
     '05_mlb_baseball_intro': 'MLB Baseball Intro',
-    '06_mlb_robert_the_bruce_ford_prospects': "MLB Prospects with Robert 'The Bruce' Ford"
+    '06_mlb_robert_the_bruce_ford_prospects': "MLB Prospects with Robert 'The Bruce' Ford",
+    '07_fanatic_new_sports_intro': 'New Sports Intro: NBA, College Basketball, NHL, UFC, MLB Baseball'
   };
+  function assetBase(tile) {
+    var src = tile.getAttribute('data-audio') || '';
+    return src.slice(0, src.lastIndexOf('/') + 1);
+  }
+  function showName(tile) {
+    return (tile.getAttribute('data-audio') || '').indexOf('/podcast/fanatic/') === 0 ? 'The Fanatic Podcast' : 'The Gambler Podcast';
+  }
 
   function fmt(t) {
     if (!isFinite(t) || t < 0) t = 0;
@@ -78,7 +89,7 @@
       head.appendChild(img);
     }
     var ht = el('div', 'tcw-pp-ht');
-    ht.appendChild(el('p', 'tcw-pp-kicker', 'The Gambler Podcast'));
+    ht.appendChild(el('p', 'tcw-pp-kicker', showName(tile)));
     ht.appendChild(el('p', 'tcw-pp-title', EPS[id]));
     var now = el('p', 'tcw-pp-now', '');
     ht.appendChild(now);
@@ -130,7 +141,7 @@
 
     var chapters = [], cues = [], cueEls = [], activeCue = -1, speedIdx = 0, trLoaded = false;
 
-    fetch(BASE + id + '.chapters.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch(assetBase(tile) + id + '.chapters.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.chapters) return;
       chapters = j.chapters;
       chapters.forEach(function (c, i) {
@@ -153,7 +164,7 @@
       if (trLoaded) return;
       trLoaded = true;
       trBox.textContent = 'Loading transcript\u2026';
-      fetch(BASE + id + '.vtt').then(function (r) { if (!r.ok) throw new Error('vtt'); return r.text(); }).then(function (t) {
+      fetch(assetBase(tile) + id + '.vtt').then(function (r) { if (!r.ok) throw new Error('vtt'); return r.text(); }).then(function (t) {
         cues = parseVtt(t);
         trBox.textContent = '';
         var lastSpeaker = '';
@@ -254,18 +265,26 @@
     tile.classList.add('tcw-pp-tile');
   }
 
-  var dock = null;
-  function getDock() {
-    if (dock) return dock;
-    var grid = document.querySelector('.pod-grid-new');
-    dock = el('div', 'tcw-pp-dock');
+  // One full-width dock per enhanced grid (Fanatic section and Gambler new-sports section).
+  function getDock(tile) {
+    var grid = tile.closest('.pod-grid');
+    if (grid.__dock) return grid.__dock;
+    var dock = el('div', 'tcw-pp-dock');
     dock.hidden = true;
-    grid.parentNode.insertBefore(dock, grid.nextSibling);
+    // Keep the Fanatic dock above the Fanatic coverage links line.
+    var after = grid.nextSibling;
+    grid.parentNode.insertBefore(dock, after);
+    grid.__dock = dock;
     return dock;
+  }
+  function hideEmptyDocks() {
+    document.querySelectorAll('.tcw-pp-dock').forEach(function (d) {
+      if (!d.querySelector('.pod-player')) d.hidden = true;
+    });
   }
   function setOpen(tile, open) {
     var panel = tile.__panel;
-    var d = getDock();
+    var d = getDock(tile);
     tile.classList.toggle('tcw-pp-open', open);
     if (open) {
       // Move the panel into a full-width dock under the grid so the cards keep their places.
@@ -277,17 +296,17 @@
       d.hidden = false;
     } else {
       if (panel.__home && panel.__home.parentNode) panel.__home.parentNode.insertBefore(panel, panel.__home.nextSibling);
-      if (!d.querySelector('.pod-player')) d.hidden = true;
+      hideEmptyDocks();
     }
   }
 
   function init() {
-    var tiles = Array.prototype.slice.call(document.querySelectorAll('.pod-grid-new .pod-tile.pod-new'));
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.pod-grid-new .pod-tile.pod-new, .pod-grid-fanatic .pod-tile.pod-new'));
     tiles.forEach(build);
 
     // Banner click: open this episode full width, close the others (capture phase runs before grid.js).
     document.addEventListener('click', function (ev) {
-      var btn = ev.target.closest && ev.target.closest('.pod-grid-new .pod-banner');
+      var btn = ev.target.closest && ev.target.closest('.pod-grid-new .pod-banner, .pod-grid-fanatic .pod-banner');
       if (!btn) return;
       var tile = btn.closest('.pod-tile');
       if (!tile.classList.contains('tcw-pp-tile')) return;
@@ -308,7 +327,7 @@
         }
       });
       // close any open Nov 21 player too
-      document.querySelectorAll('.pod-grid:not(.pod-grid-new) .pod-player').forEach(function (p) {
+      document.querySelectorAll(OTHER_GRID.split(', ').map(function (g) { return g + ' .pod-player'; }).join(', ')).forEach(function (p) {
         if (!p.hidden) {
           p.hidden = true;
           p.querySelectorAll('audio,video').forEach(function (m) { try { m.pause(); } catch (e) {} });
@@ -322,7 +341,7 @@
       if (opening) {
         var audio = panel.querySelector('audio');
         if (audio) audio.play().catch(function () {});
-        getDock().scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        getDock(tile).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
     }, true);
 
@@ -341,15 +360,15 @@
           if (b) b.setAttribute('aria-expanded', 'false');
         }
       });
-      if (dock && !dock.querySelector('.pod-player:not([hidden])')) dock.hidden = true;
+      hideEmptyDocks();
     }
     document.addEventListener('click', function (ev) {
-      var btn = ev.target.closest && ev.target.closest('.pod-grid:not(.pod-grid-new) .pod-banner');
+      var btn = ev.target.closest && ev.target.closest(OTHER_GRID.split(', ').map(function (g) { return g + ' .pod-banner'; }).join(', '));
       if (!btn) return;
       // Runs before grid.js toggles the Nov 21 panel; close the dock either way.
       closeDockedPlayers();
     }, true);
-    document.querySelectorAll('.pod-grid:not(.pod-grid-new) audio, .pod-grid:not(.pod-grid-new) video').forEach(function (m) {
+    document.querySelectorAll(OTHER_GRID.split(', ').map(function (g) { return g + ' audio, ' + g + ' video'; }).join(', ')).forEach(function (m) {
       m.addEventListener('play', function () { closeDockedPlayers(); pauseOthers(m); });
     });
 

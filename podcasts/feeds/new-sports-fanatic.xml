@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>The Fanatic Podcast: New Sports</title>
+    <link>https://www.thecoverwindow.com/fanatic/</link>
+    <description>The Fanatic Podcast with Snake Blitzskin. The Fanatic introduction to the new sports on The Cover Window: NBA, College Basketball, NHL with Dark Mark McCarthy, UFC with Cobra Commander, and MLB Baseball with Bob. Find the Fanatic side at https://www.thecoverwindow.com/fanatic/.</description>
+    <language>en-us</language>
+    <copyright>&#169; 2026 The Cover Window</copyright>
+    <lastBuildDate>Mon, 28 Dec 2026 16:18:30 -0500</lastBuildDate>
+    <generator>Cover Window podcast feed builder</generator>
+    <atom:link href="https://stories.thecoverwindow.com/podcasts/feeds/new-sports-fanatic.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>The Cover Window</itunes:author>
+    <itunes:subtitle>The Fanatic new sports intro with Snake Blitzskin, from The Cover Window.</itunes:subtitle>
+    <itunes:summary>The Fanatic Podcast with Snake Blitzskin. The Fanatic introduction to the new sports on The Cover Window: NBA, College Basketball, NHL with Dark Mark McCarthy, UFC with Cobra Commander, and MLB Baseball with Bob. Find the Fanatic side at https://www.thecoverwindow.com/fanatic/.</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:owner>
+      <itunes:name>The Cover Window</itunes:name>
+      <itunes:email>desk@thecoverwindow.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Sports"/>
+    <itunes:image href="https://stories.thecoverwindow.com/podcasts/feeds/new-sports-fanatic.png"/>
+    <image>
+      <url>https://stories.thecoverwindow.com/podcasts/feeds/new-sports-fanatic.png</url>
+      <title>The Fanatic Podcast: New Sports</title>
+      <link>https://www.thecoverwindow.com/fanatic/</link>
+    </image>
+    <podcast:guid>b32628ee-c20e-5c5d-af06-c16a12eade7c</podcast:guid>
+    <podcast:medium>audio</podcast:medium>
+    <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+    <podcast:person role="owner">The Cover Window</podcast:person>
+    <item>
+      <title>The Fanatic Podcast: New Sports Intro with Snake Blitzskin, Dark Mark McCarthy, Cobra Commander, and Bob</title>
+      <description>The Fanatic Podcast: New Sports Intro. Snake Blitzskin welcomes fans to the Fanatic side of The Cover Window and opens five new sports with expert breakdowns: NBA switch-hunting, rotations, and rim protection; College Basketball road gyms, tempo clashes, and ball-screen coverages; Dark Mark McCarthy on NHL zone entries, forechecks, rivalries, and late-game goalie pulls; Cobra Commander on UFC setups, fence hand-fighting, corner adjustments, and judging; and Bob, Just Bob, on minor league prospects, bat-to-ball skills, and pitch shapes. Hosted by Snake Blitzskin, with Dark Mark McCarthy, Cobra Commander, and Bob. Find the Fanatic side at https://www.thecoverwindow.com/fanatic/. The Cover Window is built by Rich Diskin.</description>
+      <content:encoded>The Fanatic Podcast: New Sports Intro. Snake Blitzskin welcomes fans to the Fanatic side of The Cover Window and opens five new sports with expert breakdowns: NBA switch-hunting, rotations, and rim protection; College Basketball road gyms, tempo clashes, and ball-screen coverages; Dark Mark McCarthy on NHL zone entries, forechecks, rivalries, and late-game goalie pulls; Cobra Commander on UFC setups, fence hand-fighting, corner adjustments, and judging; and Bob, Just Bob, on minor league prospects, bat-to-ball skills, and pitch shapes. Hosted by Snake Blitzskin, with Dark Mark McCarthy, Cobra Commander, and Bob. Find the Fanatic side at https://www.thecoverwindow.com/fanatic/. The Cover Window is built by Rich Diskin.</content:encoded>
+      <link>https://stories.thecoverwindow.com/podcasts/#podcast-fanatic-07-fanatic-new-sports-intro</link>
+      <guid isPermaLink="true">https://stories.thecoverwindow.com/podcasts/#podcast-fanatic-07-fanatic-new-sports-intro</guid>
+      <pubDate>Mon, 28 Dec 2026 16:18:30 -0500</pubDate>
+      <itunes:author>The Cover Window</itunes:author>
+      <itunes:summary>The Fanatic Podcast: New Sports Intro. Snake Blitzskin welcomes fans to the Fanatic side of The Cover Window and opens five new sports with expert breakdowns: NBA switch-hunting, rotations, and rim protection; College Basketball road gyms, tempo clashes, and ball-screen coverages; Dark Mark McCarthy on NHL zone entries, forechecks, rivalries, and late-game goalie pulls; Cobra Commander on UFC setups, fence hand-fighting, corner adjustments, and judging; and Bob, Just Bob, on minor league prospects, bat-to-ball skills, and pitch shapes. Hosted by Snake Blitzskin, with Dark Mark McCarthy, Cobra Commander, and Bob. Find the Fanatic side at https://www.thecoverwindow.com/fanatic/. The Cover Window is built by Rich Diskin.</itunes:summary>
+      <itunes:duration>4:33</itunes:duration>
+      <itunes:image href="https://stories.thecoverwindow.com/podcast/fanatic/new-sports-intros/07_fanatic_new_sports_intro.square_1080.png"/>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <enclosure url="https://stories.thecoverwindow.com/podcast/fanatic/new-sports-intros/07_fanatic_new_sports_intro.mp3" length="6563465" type="audio/mpeg"/>
+      <podcast:person role="host" group="cast">Snake Blitzskin</podcast:person>
+      <podcast:person role="guest" group="cast">Dark Mark McCarthy</podcast:person>
+      <podcast:person role="guest" group="cast">Cobra Commander</podcast:person>
+      <podcast:person role="guest" group="cast">Bob</podcast:person>
+      <podcast:transcript url="https://stories.thecoverwindow.com/podcast/fanatic/new-sports-intros/07_fanatic_new_sports_intro.vtt" type="text/vtt" language="en" rel="captions"/>
+      <podcast:chapters url="https://stories.thecoverwindow.com/podcast/fanatic/new-sports-intros/07_fanatic_new_sports_intro.chapters.json" type="application/json+chapters"/>
+      <podcast:soundbite startTime="117.12" duration="33.11">Dark Mark McCarthy on rivalries and late-game goalie pulls</podcast:soundbite>
+    </item>
+  </channel>
+</rss>
