@@ -231,6 +231,50 @@
     }).catch(function(){ return null; });
   }
 
+  // Daily previews can use different team names and a separate folder for each day.
+  // Match them to the weekly card by game id, and keep earlier daily games that have not finished.
+  function currentCfbDaily(data){
+    var list = games(data), dts = ((data && data.slate_dates) || []).slice();
+    list.forEach(function(g){ var d = etDate(g.kickoff_utc); if (d) dts.push(d); });
+    dts = dts.filter(function(d){ return !!dayFolder(d); }).sort();
+    if (!list.length || !dts.length || SITEMAP === null) return Promise.resolve(null);
+    var first = dts[0], last = dts[dts.length - 1];
+    var earliest = new Date(Date.parse(first + "T12:00:00Z") - 3 * 86400000).toISOString().slice(0, 10);
+    return getJson("college/gameday/index.json").then(function(idx){
+      var dates = ((idx && idx.dates) || []).filter(function(d){
+        var f = dayFolder(d);
+        return typeof d === "string" && d >= earliest && d <= last && f && SITEMAP.has(f + "/");
+      }).sort();
+      return Promise.all(dates.map(function(d){
+        return getJson("college/gameday/" + d + ".json").catch(function(){ return null; });
+      })).then(function(files){
+        var byId = {}, extra = [], now = Date.now();
+        list.forEach(function(g){ byId[String(g.game_id)] = {game: g, aliases: [], current: true}; });
+        files.forEach(function(file, i){
+          ((file && file.articles) || []).forEach(function(a){
+            if (!a || !a.game_id) return;
+            var m = String(a.matchup || "").split(" \u00b7 ")[0].trim();
+            var parsed = parseMatchup(m);
+            if (!parsed || !a.kickoff_utc) return;
+            var id = String(a.game_id);
+            var g = {game_id: a.game_id, team_ids: a.team_ids, matchup: m, kickoff_et: a.kickoff_et, kickoff_utc: a.kickoff_utc,
+              away: {team: parsed.away}, home: {team: parsed.home}, day: dates[i]};
+            if (!byId[id]) {
+              if (dates[i] >= first || isFinished(g, "college", now)) return;
+              byId[id] = {game: g, aliases: [], current: false};
+              extra.push(g);
+            }
+            gameSlugs(g).forEach(function(slug){
+              var base = dayFolder(dates[i]) + "/" + slug;
+              if (byId[id].aliases.indexOf(base) < 0) byId[id].aliases.push(base);
+            });
+          });
+        });
+        return {byId: byId, extra: extra};
+      });
+    }).catch(function(){ return null; });
+  }
+
   // Finished vs upcoming/live, decided from kickoff_utc and the visitor's clock, so it keeps working every week.
   // The feeds carry no live status: status_at_build is frozen at build time (every game "STATUS_SCHEDULED").
   // A game is upcoming before kickoff, live from kickoff until LIVE_MS later, and finished after that.
@@ -283,7 +327,7 @@
     ok("nfl");
   }
 
-  function renderCfb(data, bowls){
+  function renderCfb(data, bowls, daily){
     var list = games(data), dts = (data && data.slate_dates) || [];
     if (bowls && bowls.games.length) return renderCfbBowls(bowls);
     var day = dts.find(function(d){ return new Date(d + "T12:00:00Z").getUTCDay() === 6; }) || dts[dts.length - 1];
@@ -297,10 +341,25 @@
     var ul = $("cfb-rows");
     // Today's live/upcoming games first (kickoff order), then finished games, so live/upcoming games are never buried.
     var cnow = Date.now(), open = [], done = [];
+    if (daily && daily.extra.length) {
+      list = list.concat(daily.extra).sort(byKickoff);
+      var allDays = dts.concat(daily.extra.map(function(g){ return g.day; })).sort();
+      var start = allDays[0], end = allDays[allDays.length - 1];
+      $("cfb-title").textContent = "College football, " + dayLabel(start) + " – " + dayLabel(end) + ", " + end.slice(0, 4);
+    }
     list.forEach(function(g){ (isFinished(g, "college", cnow) ? done : open).push(g); });
     list = open.concat(done);
     list.forEach(function(g){
-      var r = resolve(gameSlugs(g).map(function(slug){ return folder + "/" + slug; }), folder + "/");
+      var own = dayFolder(etDate(g.kickoff_utc));
+      var bases = [];
+      gameSlugs(g).forEach(function(slug){
+        bases.push(folder + "/" + slug);
+        if (own && own !== folder) bases.push(own + "/" + slug);
+      });
+      var match = daily && daily.byId[String(g.game_id)];
+      if (match) bases = bases.concat(match.aliases);
+      var fallback = own && SITEMAP.has(own + "/") ? own + "/" : folder + "/";
+      var r = resolve(bases, fallback);
       r.recaps = recaps(g, "college");
       ul.appendChild(row(g, r));
     });
@@ -376,7 +435,13 @@
   load("nfl", "nfl/games.json", renderNfl);
   Promise.all([getJson("games.json"), sitemap]).then(function(res){
     return bowlDaysAfter(res[0]).then(function(bowls){
-      try { renderCfb(res[0], bowls); } catch (e) { fail("cfb"); }
+      if (bowls && bowls.games.length) {
+        try { renderCfb(res[0], bowls); } catch (e) { fail("cfb"); }
+        return;
+      }
+      return currentCfbDaily(res[0]).then(function(daily){
+        try { renderCfb(res[0], bowls, daily); } catch (e) { fail("cfb"); }
+      }).catch(function(){ fail("cfb"); });
     });
   }).catch(function(){ fail("cfb"); });
 })();
