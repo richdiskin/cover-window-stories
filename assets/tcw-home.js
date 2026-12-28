@@ -20,17 +20,30 @@
     function done(){ s.textContent = "Link copied"; setTimeout(function(){ s.textContent = "Copy link"; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, done); else done();
   });
+  // Podcast bar under the hero: The Fanatic Podcast with Snake Blitzskin (Rich, Dec 28, 2026, 4:58 PM ET).
+  // The Squarespace HTML still says "The Gambler Podcast"; this rewrites the title and the Listen now link on load,
+  // so the change ships with the stories site and needs no Squarespace paste.
+  (function(){
+    var bar = root.querySelector(".tcw-podbar");
+    if (!bar) return;
+    var FANATIC_TITLE = "The Fanatic Podcast with Snake Blitzskin";
+    var FANATIC_LINK = "https://stories.thecoverwindow.com/podcasts/#podcast-fanatic-07-fanatic-new-sports-intro";
+    var title = bar.querySelector("#tcw-podbar-title");
+    if (title && title.textContent !== FANATIC_TITLE) title.textContent = FANATIC_TITLE;
+    var cta = bar.querySelector("a.tcw-btn");
+    if (cta) cta.href = FANATIC_LINK;
+  })();
   // Cover art only if it actually loads. 404 or a broken file: leave the bar text-only.
   (function(){
     var box = root.querySelector(".tcw-podbar-art");
     if (!box) return;
     var im = new Image();
-    im.alt = "";
+    im.alt = "The Fanatic Podcast with Snake Blitzskin";
     im.width = 112;
     im.height = 112;
     im.onload = function(){ if (!im.naturalWidth) return; box.appendChild(im); box.hidden = false; };
     im.onerror = function(){ box.hidden = true; while (box.firstChild) box.removeChild(box.firstChild); };
-    im.src = "https://stories.thecoverwindow.com/podcasts/feeds/nfl-gambler.png";
+    im.src = "https://stories.thecoverwindow.com/podcast/fanatic/new-sports-intros/07_fanatic_new_sports_intro.square_1080.png";
   })();
 
   var jp = $("jump");
